@@ -26,6 +26,7 @@ const manual = {
         politicians: resolve(__dirname, 'info/politicians.html'),
         durauni_chauraha: resolve(__dirname, 'info/durauni-chauraha.html'),
         clothing_shops: resolve(__dirname, 'directory/clothing-shops-paraspur.html'),
+        girls_fashion: resolve(__dirname, 'directory/girls-fashion-clothing-paraspur.html'),
         restaurants: resolve(__dirname, 'directory/restaurants-paraspur.html'),
         photographers: resolve(__dirname, 'directory/wedding-photographers-paraspur.html'),
         transport: resolve(__dirname, 'directory/transport-services-paraspur.html'),

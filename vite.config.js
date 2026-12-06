@@ -56,6 +56,7 @@ const manual = {
         agri_index: resolve(__dirname, 'agriculture/index.html'),
         agri_mandi: resolve(__dirname, 'agriculture/mandi-bhav.html'),
         agri_gonda: resolve(__dirname, 'agriculture/seeds-gonda.html'),
+        agri_equipment: resolve(__dirname, 'agriculture/farm-equipment-gonda.html'),
 }
 
 // Auto-register every indexable page so new pages are built (and land in the sitemap) without editing this list

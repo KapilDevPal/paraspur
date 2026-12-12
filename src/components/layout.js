@@ -19,6 +19,8 @@ export const Header = `
             <a href="/directory/colleges.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🎓 Colleges & Institutes</a>
             <a href="/directory/banks.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏦 Banks & ATMs</a>
             <a href="/mehndi/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🌸 Mehndi Designs & Tutorials</a>
+            <a href="/mehndi/design/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🖐️ Mehndi Design Gallery</a>
+            <a href="/aiprompt/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">✨ AI Photo Prompts</a>
             <a href="/directory/libraries.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">📚 Libraries & Study Centers</a>
             <a href="/directory/temples.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🛕 Temples & Heritage</a>
             <a href="/paraspur-market.html" class="block px-4 py-2.5 text-[13px] font-bold text-slate-900 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🛍️ Paraspur Market Guide</a>
@@ -126,6 +128,8 @@ export const Header = `
           <a href="/directory/businesses.html" class="p-3 bg-slate-50 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition flex items-center gap-2"><span>🛍️</span> Shops & Bazar</a>
           <a href="/directory/agriculture.html" class="p-3 bg-slate-50 rounded-xl hover:bg-green-50 hover:text-green-600 transition flex items-center gap-2"><span>🌾</span> Agriculture</a>
           <a href="/villages/index.html" class="p-3 bg-slate-50 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition flex items-center gap-2"><span>🏡</span> Villages Guide</a>
+          <a href="/mehndi/design/" class="p-3 bg-slate-50 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition flex items-center gap-2"><span>🖐️</span> Mehndi Designs</a>
+          <a href="/aiprompt/" class="p-3 bg-slate-50 rounded-xl hover:bg-primary-50 hover:text-primary-600 transition flex items-center gap-2"><span>✨</span> AI Prompts</a>
         </div>
       </div>
 

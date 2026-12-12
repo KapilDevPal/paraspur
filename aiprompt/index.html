@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Photo Prompts – Free ChatGPT & Gemini Prompts to Copy | Paraspur.com</title>
+  <meta name="description" content="Free AI photo editing prompts for ChatGPT, Gemini and Midjourney: royal portraits, anime, vintage, festival and professional headshots. Copy a prompt in one tap and use it with your own photo.">
+  <link rel="canonical" href="https://paraspur.com/aiprompt/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ik.imagekit.io" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "AI Photo Prompts",
+    "description": "Free AI photo prompts for ChatGPT, Gemini and Midjourney.",
+    "url": "https://paraspur.com/aiprompt/"
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+  <div id="header-container"></div>
+
+  <main class="py-10 md:py-14">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <!-- Hero -->
+      <section class="rounded-3xl bg-gradient-to-br from-[#2B1A6B] via-[#3A0CA3] to-[#7209B7] text-white p-8 md:p-12 mb-8">
+        <span class="inline-block px-4 py-1.5 bg-white/15 text-indigo-100 text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · Copy in one tap</span>
+        <h1 class="text-4xl md:text-6xl font-display font-black mb-4">AI Photo Prompts</h1>
+        <p class="text-lg text-indigo-100 max-w-2xl">Ready-made prompts for ChatGPT, Gemini and Midjourney. Copy a prompt, upload your own photo in the AI app, and get a royal portrait, anime picture, festival photo and more.</p>
+      </section>
+
+      <!-- Search + categories -->
+      <section aria-label="Prompts">
+        <form id="search-form" class="flex gap-2 mb-4" role="search">
+          <input id="search-input" type="search" placeholder="Search e.g. portrait, anime, diwali" autocomplete="off"
+            class="flex-1 h-12 px-4 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3A0CA3]/20" aria-label="Search prompts">
+          <button class="h-12 px-6 bg-[#3A0CA3] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#2B1A6B] transition">Search</button>
+        </form>
+        <div id="category-chips" class="flex gap-2 overflow-x-auto pb-2 mb-6" aria-label="Categories"></div>
+
+        <div id="item-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
+        <p id="item-status" class="text-center text-sm text-slate-500 py-10 hidden"></p>
+        <div class="text-center mt-8">
+          <button id="load-more" class="hidden px-6 py-3 bg-white border border-slate-200 text-sm font-bold rounded-xl hover:border-[#3A0CA3] transition">Load more prompts</button>
+        </div>
+      </section>
+
+      <!-- How to use -->
+      <section class="mt-16">
+        <h2 class="text-2xl md:text-3xl font-display font-black text-slate-900 mb-6">How to use these prompts</h2>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <p class="text-3xl font-display font-black text-[#3A0CA3]">1</p>
+            <h3 class="font-bold text-slate-900 mt-1">Copy a prompt</h3>
+            <p class="text-sm text-slate-600 mt-1">Tap <strong>Copy</strong> on any prompt. Each one shows which AI app it works best with.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <p class="text-3xl font-display font-black text-[#3A0CA3]">2</p>
+            <h3 class="font-bold text-slate-900 mt-1">Add your photo</h3>
+            <p class="text-sm text-slate-600 mt-1">Open ChatGPT or Gemini, attach a clear, front-facing photo with good light, and paste the prompt.</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <p class="text-3xl font-display font-black text-[#3A0CA3]">3</p>
+            <h3 class="font-bold text-slate-900 mt-1">Adjust and save</h3>
+            <p class="text-sm text-slate-600 mt-1">Not quite right? Ask for small changes, such as “warmer light” or “keep my face the same”, then download the picture.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-6">Only use photos of yourself, or of people who agree. Don't share edited photos of others without their permission. Results differ between AI apps and versions.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- One prompt -->
+  <dialog id="item-dialog" class="m-auto rounded-3xl p-0 w-[min(94vw,760px)] backdrop:bg-black/70">
+    <div class="relative">
+      <button id="dialog-close" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-700 text-2xl font-bold leading-none shadow" aria-label="Close">×</button>
+      <img id="dialog-image" alt="" class="w-full max-h-[50vh] object-contain bg-slate-100">
+      <div class="p-6">
+        <p id="dialog-category" class="text-xs font-bold uppercase tracking-wider text-[#7209B7]"></p>
+        <h2 id="dialog-title" class="text-2xl font-display font-black text-slate-900 mt-1"></h2>
+        <p id="dialog-description" class="text-sm text-slate-600 mt-2"></p>
+        <p id="dialog-prompt" class="mt-4 p-4 bg-indigo-50 text-slate-800 text-sm rounded-xl whitespace-pre-wrap select-all"></p>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <button id="dialog-copy" class="px-5 py-3 bg-[#3A0CA3] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#2B1A6B] transition">Copy prompt</button>
+          <a id="dialog-tool" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 border border-slate-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#3A0CA3] transition"></a>
+          <button id="dialog-share" class="px-5 py-3 border border-slate-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#3A0CA3] transition">Share</button>
+        </div>
+        <p id="dialog-note" class="text-xs text-green-700 mt-3 hidden"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="footer-container"></div>
+  <script type="module" src="../src/main.js"></script>
+  <script type="module" src="./prompts.js"></script>
+</body>
+</html>

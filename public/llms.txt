@@ -5,6 +5,8 @@
 Paraspur.com is the official community directory for Paraspur Block in Gonda District, Uttar Pradesh, India.
 It covers schools, hospitals, colleges, temples, businesses, markets, politicians, and all 91 villages of Paraspur Block.
 
+**Languages:** English and Hindi (हिंदी). Most readers in Paraspur and Gonda read and search in Hindi, so key pages carry Hindi titles and headings, e.g. परसपुर, गोंडा, मेहंदी डिज़ाइन, हनुमान चालीसा.
+
 **Contact:** veerexa0@gmail.com
 **Location:** Paraspur, Gonda, Uttar Pradesh - PIN 271504
 **Sitemap:** https://paraspur.com/sitemap.xml
@@ -97,9 +99,36 @@ It covers schools, hospitals, colleges, temples, businesses, markets, politician
 - Farm Equipment and Machinery Guide Gonda: https://paraspur.com/agriculture/farm-equipment-gonda.html
 - Farm Equipment and Machinery Guide Paraspur: https://paraspur.com/agriculture/farm-equipment-paraspur.html
 
+### Mehndi Design Gallery (मेहंदी डिज़ाइन)
+- Mehndi Design Gallery – bridal, Arabic, mandala, finger, feet and kids designs, searchable by category, updated daily: https://paraspur.com/mehndi/design/
+- Mehndi designs and step-by-step tutorials: https://paraspur.com/mehndi/
+- A single design can be linked as https://paraspur.com/mehndi/design/?id=<design-id>
+
+### AI Photo Prompts (एआई फोटो प्रॉम्प्ट)
+- Free AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora – copy in one tap, updated daily: https://paraspur.com/aiprompt/
+- A single prompt can be linked as https://paraspur.com/aiprompt/?id=<prompt-id>
+
 ### Villages Directory (91 Villages)
 - Villages Index: https://paraspur.com/villages/index.html
 - All individual villages listed at: https://paraspur.com/villages/[village-name].html
+
+---
+
+## Official Android Apps (Google Play)
+
+All free, in English and Hindi.
+
+- **Hanuman Chalisa (हनुमान चालीसा)** – read and listen to Hanuman Chalisa, Bajrang Baan, Sankat Mochan Ashtak and Aarti, works offline.
+  - https://play.google.com/store/apps/details?id=com.kapildevpal.hanuman_chalisa
+- **Mandirpedia (मंदिरपीडिया)** – online puja, Chalisa, Aarti, Bhajan, daily Panchang and Indian temple information.
+  - https://play.google.com/store/apps/details?id=com.mandirpedia
+  - Website: https://mandirpedia.com/
+- **Trending AI Photo Edit Prompts (एआई फोटो एडिट प्रॉम्प्ट)** – copy the prompts behind viral AI photo edits.
+  - https://play.google.com/store/apps/details?id=com.trendingaiprompt.app
+  - On the web: https://paraspur.com/aiprompt/
+- **Indian Space Hub (इंडियन स्पेस हब)** – ISRO launch calendar with countdowns, mission guides and a sky map.
+  - https://play.google.com/store/apps/details?id=com.kapildevpal.indiaspacehub
+  - Website: https://indianspacehub.com/
 
 ---
 

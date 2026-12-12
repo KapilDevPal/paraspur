@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mehndi Designs – Free Bridal, Arabic & Simple Henna Designs | Paraspur.com</title>
-  <meta name="description" content="Browse free mehndi designs – bridal, Arabic, simple, finger and festival henna – and learn with free step-by-step mehndi tutorials. From the free Mehendi app.">
+  <title>Mehndi Designs & Tutorials – मेहंदी डिज़ाइन और वीडियो | Paraspur</title>
+  <meta name="description" content="Free mehndi designs and step-by-step henna tutorials – bridal, Arabic, simple and finger. मेहंदी डिज़ाइन देखें और आसान वीडियो से मेहंदी लगाना सीखें।">
   <link rel="canonical" href="https://paraspur.com/mehndi/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,8 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Mehndi Designs",
+    "alternateName": "मेहंदी डिज़ाइन",
+    "inLanguage": ["en", "hi"],
     "description": "Free mehndi designs and step-by-step henna tutorials.",
     "url": "https://paraspur.com/mehndi/"
   }
@@ -27,11 +29,13 @@
       <!-- Hero -->
       <section class="rounded-3xl bg-[#651F2B] text-[#FFF9F0] p-8 md:p-12 mb-10 relative overflow-hidden">
         <span class="inline-block px-4 py-1.5 bg-[#C6A15B]/20 text-[#E8D5AA] text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · No sign-up needed</span>
-        <h1 class="text-4xl md:text-6xl font-display font-black mb-4">Mehndi Designs</h1>
+        <h1 class="text-4xl md:text-6xl font-display font-black mb-2">Mehndi Designs</h1>
+        <p class="text-2xl md:text-3xl font-display font-black text-[#E8D5AA] mb-4" lang="hi">मेहंदी डिज़ाइन और मेहंदी सीखें</p>
         <p class="text-lg text-[#E8D5AA] max-w-2xl">Bridal, Arabic, simple, finger and festival henna designs – plus free step-by-step tutorials. Every design and tutorial is free.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="#designs" class="px-6 py-3 bg-[#C6A15B] text-[#4A1620] text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-[#E8D5AA] transition">Browse designs</a>
           <a href="#tutorials" class="px-6 py-3 border border-[#E8D5AA]/50 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-white/10 transition">Watch tutorials</a>
+          <a href="/mehndi/design/" class="px-6 py-3 border border-[#E8D5AA]/50 text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-white/10 transition">Full design gallery →</a>
         </div>
       </section>
 
@@ -55,9 +59,29 @@
         </div>
       </section>
 
+      <!-- More galleries -->
+      <section class="grid md:grid-cols-2 gap-5 mb-16" aria-label="More galleries">
+        <a href="/mehndi/design/" class="group relative overflow-hidden rounded-3xl bg-[#651F2B] text-[#FFF9F0] p-7 flex items-center gap-5 hover:-translate-y-0.5 transition shadow-lg">
+          <span class="text-4xl">🖐️</span>
+          <span class="flex-1">
+            <span class="block text-xl font-display font-black">Mehndi Design Gallery</span>
+            <span class="block text-sm text-[#E8D5AA]" lang="hi">दुल्हन, अरबी और आसान मेहंदी डिज़ाइन – कैटेगरी से खोजें</span>
+          </span>
+          <span class="text-2xl text-[#C6A15B] group-hover:translate-x-1 transition">→</span>
+        </a>
+        <a href="/aiprompt/" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B1A6B] via-[#3A0CA3] to-[#7209B7] text-white p-7 flex items-center gap-5 hover:-translate-y-0.5 transition shadow-lg">
+          <span class="text-4xl">✨</span>
+          <span class="flex-1">
+            <span class="block text-xl font-display font-black">AI Photo Prompts</span>
+            <span class="block text-sm text-indigo-100" lang="hi">शादी और त्योहार की फोटो के लिए एआई प्रॉम्प्ट</span>
+          </span>
+          <span class="text-2xl text-indigo-200 group-hover:translate-x-1 transition">→</span>
+        </a>
+      </section>
+
       <!-- Tutorials -->
       <section id="tutorials" class="mb-16">
-        <h2 class="text-2xl md:text-3xl font-display font-black text-slate-900 mb-1">Free mehndi tutorials</h2>
+        <h2 class="text-2xl md:text-3xl font-display font-black text-slate-900 mb-1">Free mehndi tutorials <span class="text-slate-500 text-xl" lang="hi">· मेहंदी सीखें</span></h2>
         <p class="text-sm text-slate-500 mb-6">Step-by-step videos, from first lines to full bridal hands</p>
         <div id="tutorial-tabs" class="flex gap-2 overflow-x-auto pb-2 mb-6"></div>
         <div id="tutorial-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -78,7 +102,7 @@
   </main>
 
   <!-- Design viewer -->
-  <dialog id="design-dialog" class="rounded-3xl p-0 w-[min(92vw,720px)] backdrop:bg-black/60">
+  <dialog id="design-dialog" class="m-auto rounded-3xl p-0 w-[min(92vw,720px)] backdrop:bg-black/60">
     <div class="relative">
       <button id="dialog-close" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/90 text-slate-700 text-xl font-bold" aria-label="Close">×</button>
       <img id="dialog-image" alt="" class="w-full max-h-[70vh] object-contain bg-slate-100">

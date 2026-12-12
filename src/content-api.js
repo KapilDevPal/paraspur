@@ -48,20 +48,9 @@ export async function apiGet(path, params = {}, attempt = 1) {
   return data;
 }
 
-/** Escape text for innerHTML. */
-export function esc(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
+import { esc } from './html.js';
 
-/** Only allow https image links. */
-export function safeUrl(value) {
-  try {
-    const url = new URL(String(value));
-    return url.protocol === 'https:' ? url.href : '';
-  } catch {
-    return '';
-  }
-}
+export { esc, safeUrl } from './html.js';
 
 export function debounce(fn, ms) {
   let t;

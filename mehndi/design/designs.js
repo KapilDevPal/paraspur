@@ -1,23 +1,11 @@
 /** /mehndi/design/: Mehndi designs from the public Mehndi Design API. */
 import { esc, safeUrl, shareLink } from '../../src/content-api.js';
 import { startGallery } from '../../src/content-gallery.js';
+import { mehndiCard } from '../../src/content-cards.js';
 
 const $ = (id) => document.getElementById(id);
 let current = null;
-
-function card(d) {
-  const thumb = safeUrl(d.thumbnail_url);
-  return `
-    <button type="button" data-open="${esc(d.id)}" class="group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition">
-      <div class="aspect-[4/5] bg-slate-100 overflow-hidden">
-        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(d.title)} mehndi design" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">` : ''}
-      </div>
-      <div class="p-3">
-        <p class="text-sm font-bold text-slate-900 truncate">${esc(d.title)}</p>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#9C7A3C] truncate">${esc(d.category?.name || 'Mehndi')}${d.featured ? ' · ★ Featured' : ''}</p>
-      </div>
-    </button>`;
-}
+const card = (d) => mehndiCard(d);
 
 function fillDialog(d) {
   current = d;

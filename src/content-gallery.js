@@ -76,9 +76,14 @@ export function startGallery(cfg) {
     const request = ++state.request; // newer searches win over older ones
     state.loading = true;
     more.classList.add('hidden');
+    // Cards written in at build time stay on screen until fresh data arrives.
+    const keepPrerendered = reset && grid.dataset.prerendered === '1';
+    delete grid.dataset.prerendered;
     if (reset) {
       state.page = 0;
       state.items.clear();
+    }
+    if (reset && !keepPrerendered) {
       grid.innerHTML = Array.from({ length: 8 }, () => '<div class="aspect-[4/5] rounded-2xl bg-slate-200 animate-pulse"></div>').join('');
     }
     showStatus('');
@@ -106,6 +111,7 @@ export function startGallery(cfg) {
       }
     } catch (error) {
       if (request !== state.request) return;
+      if (reset && keepPrerendered) return; // offline: the build-time cards are still useful
       if (reset) grid.innerHTML = '';
       showStatus(`${esc(error.message)} <button type="button" id="retry" class="underline font-bold ml-1">Try again</button>`);
       $('retry')?.addEventListener('click', () => load(reset || state.page === 0));

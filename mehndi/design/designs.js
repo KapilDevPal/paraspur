@@ -1,7 +1,7 @@
 /** /mehndi/design/: Mehndi designs from the public Mehndi Design API. */
 import { esc, safeUrl, shareLink } from '../../src/content-api.js';
 import { startGallery } from '../../src/content-gallery.js';
-import { mehndiCard } from '../../src/content-cards.js';
+import { mehndiCard, itemPath, MEHNDI_BASE } from '../../src/content-cards.js';
 
 const $ = (id) => document.getElementById(id);
 let current = null;
@@ -23,7 +23,7 @@ function fillDialog(d) {
 
 $('dialog-share').addEventListener('click', async () => {
   if (!current) return;
-  const result = await shareLink(`${current.title} – Mehndi Design`, location.href);
+  const result = await shareLink(`${current.title} – Mehndi Design`, location.origin + itemPath(MEHNDI_BASE, current, 'mehndi-design'));
   if (result === 'copied') {
     $('dialog-note').textContent = 'Link copied. Paste it in WhatsApp to share.';
     $('dialog-note').classList.remove('hidden');

@@ -1,5 +1,6 @@
 import './style.css';
 import { Header, Footer, AdBanner, MobileBottomNav } from './components/layout.js';
+import { startAppPrompt } from './app-prompt.js';
 
 // Global AdSense Injector
 const adsenseScript = document.createElement('script');
@@ -30,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inject Mobile Bottom Navigation Bar directly into document.body
   document.body.insertAdjacentHTML('beforeend', processLinks(MobileBottomNav));
+  startAppPrompt();
 
   // Global Link Fixer for all other links in the document
   if (isGitHubPages) {

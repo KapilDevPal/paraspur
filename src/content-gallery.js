@@ -148,7 +148,11 @@ export function startGallery(cfg) {
   grid.addEventListener('click', (event) => {
     if (event.target.closest('[data-no-open]')) return;
     const card = event.target.closest('[data-open]');
-    if (card) openById(card.dataset.open);
+    if (!card) return;
+    // Cards are links to the item's own page; Ctrl/⌘-click or middle-click still opens it.
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button > 0) return;
+    event.preventDefault();
+    openById(card.dataset.open);
   });
 
   dialog.addEventListener('close', () => {

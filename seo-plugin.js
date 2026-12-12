@@ -1,9 +1,10 @@
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'fs'
 import { resolve, join, relative } from 'path'
 import { execSync } from 'child_process'
 import { Header, Footer } from './src/components/layout.js'
 import { INCLUDES } from './src/components/apps.js'
-import { mehndiCard, promptCard } from './src/content-cards.js'
+import { mehndiCard, promptCard, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
+import { fetchAll, designPage, promptPage } from './item-pages.js'
 
 const SITE = 'https://paraspur.com'
 const CONTENT_API = (process.env.VITE_CONTENT_API || 'https://mandirpedia.com/api/v1').replace(/\/$/, '')
@@ -13,10 +14,12 @@ const CONTENT_API = (process.env.VITE_CONTENT_API || 'https://mandirpedia.com/ap
 const GALLERIES = {
   'mehndi/design/index.html': {
     path: '/mehndi/designs', key: 'designs', card: mehndiCard, url: `${SITE}/mehndi/design/`,
+    pageUrl: (d) => SITE + itemPath(MEHNDI_BASE, d, 'mehndi-design'),
     item: (d) => ({ '@type': 'ImageObject', name: d.title, description: d.description || undefined, contentUrl: d.image_url, thumbnailUrl: d.thumbnail_url }),
   },
   'aiprompt/index.html': {
     path: '/prompt_ai/prompts', key: 'prompts', card: promptCard, url: `${SITE}/aiprompt/`,
+    pageUrl: (p) => SITE + itemPath(PROMPT_BASE, p, 'ai-prompt'),
     item: (p) => ({ '@type': 'CreativeWork', name: p.title, text: p.prompt, image: p.thumbnail_url, keywords: p.tags?.join(', ') || undefined }),
   },
 }
@@ -35,17 +38,20 @@ async function fetchFirstPage(path, key) {
 
 async function prerenderGallery(html, cfg) {
   const items = await fetchFirstPage(cfg.path, cfg.key)
-  if (!items.length) return html
+  if (!items.length) return { html }
   const cards = items.map((it, i) => cfg.card(it, i < 4)).join('')
   const list = {
     '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: items.length,
-    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: `${cfg.url}?id=${it.id}`, item: cfg.item(it) })),
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: cfg.pageUrl(it), item: cfg.item(it) })),
   }
-  return html
+  const first = items.find((it) => it.image_url?.startsWith('https://'))
+  html = html
     .replace(/(<div id="item-grid"[^>]*)><\/div>/, `$1 data-prerendered="1">${cards}</div>`)
     .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>\n</head>`)
+  return { html, image: first?.image_url }
 }
 const DEFAULT_IMAGE = `${SITE}/paraspur-market-banner.jpg`
+const BARE = /^(templates\/|404\.html$)/
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'public', 'src', 'seo_tools', '.git', '.kilo', '.github'])
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -116,7 +122,12 @@ export function seoPlugin() {
           if (!INCLUDES[name]) throw new Error(`${file}: unknown data-include "${name}"`)
           return INCLUDES[name]()
         })
-        if (GALLERIES[file] && !ctx.server) html = await prerenderGallery(html, GALLERIES[file])
+        let shareImage = DEFAULT_IMAGE
+        if (GALLERIES[file] && !ctx.server) {
+          const out = await prerenderGallery(html, GALLERIES[file])
+          html = out.html
+          if (out.image) shareImage = out.image
+        }
 
         const title = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || 'Paraspur, Gonda').trim()
         const desc = (html.match(/<meta\s+name="description"\s+content="([\s\S]*?)"/i)?.[1] || '').replace(/\s+/g, ' ').trim()
@@ -124,11 +135,20 @@ export function seoPlugin() {
         const tags = []
         const has = (re) => re.test(html)
 
-        if (!has(/rel="canonical"/i)) tags.push(`<link rel="canonical" href="${canonicalUrl(file)}" />`)
+        if (!BARE.test(file) && !has(/rel="canonical"/i)) tags.push(`<link rel="canonical" href="${canonicalUrl(file)}" />`)
         if (!noindex && !has(/name="robots"/i))
           tags.push('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />')
-        if (!has(/rel="icon"/i)) tags.push('<link rel="icon" type="image/svg+xml" href="/favicon.svg" />')
-        if (!has(/name="theme-color"/i)) tags.push('<meta name="theme-color" content="#0d9488" />')
+        // Icons: SVG for modern browsers, .ico fallback, Apple home screen icon, web app manifest
+        html = html.replace(/\s*<link rel="icon"[^>]*>/gi, '')
+        tags.push(
+          '<link rel="icon" href="/favicon.ico" sizes="48x48" />',
+          '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
+          '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
+          '<link rel="manifest" href="/site.webmanifest" />',
+        )
+        if (!has(/name="theme-color"/i)) tags.push('<meta name="theme-color" content="#235730" />')
+        // The item template (filled in by closeBundle) and 404.html get nothing else.
+        if (BARE.test(file)) return html.replace('</head>', `  ${tags.join('\n  ')}\n</head>`)
         if (!has(/property="og:title"/i)) {
           tags.push(
             `<meta property="og:type" content="${file.startsWith('blog/') ? 'article' : 'website'}" />`,
@@ -136,7 +156,7 @@ export function seoPlugin() {
             `<meta property="og:title" content="${esc(title)}" />`,
             `<meta property="og:description" content="${esc(desc)}" />`,
             `<meta property="og:url" content="${pageUrl(file, html)}" />`,
-            `<meta property="og:image" content="${DEFAULT_IMAGE}" />`,
+            `<meta property="og:image" content="${esc(shareImage)}" />`,
           )
         }
         // English pages with Hindi text throughout: tell social apps both languages.
@@ -147,7 +167,7 @@ export function seoPlugin() {
             '<meta name="twitter:card" content="summary_large_image" />',
             `<meta name="twitter:title" content="${esc(title)}" />`,
             `<meta name="twitter:description" content="${esc(desc)}" />`,
-            `<meta name="twitter:image" content="${DEFAULT_IMAGE}" />`,
+            `<meta name="twitter:image" content="${esc(shareImage)}" />`,
           )
         }
         const crumbs = !noindex && !has(/BreadcrumbList/) ? breadcrumbs(root, file, title, pageUrl(file, html)) : null
@@ -162,7 +182,16 @@ export function seoPlugin() {
         return tags.length ? html.replace('</head>', `  ${tags.join('\n  ')}\n</head>`) : html
       },
     },
-    closeBundle() {
+    async closeBundle() {
+      const dist = resolve(root, 'dist')
+      // Pages built with base './' use relative asset links; these are served
+      // at other depths (404.html at any missing URL), so make the links absolute.
+      const absolute = (page) => page.replace(/(\s(?:src|href)=")(?:\.\.\/)+|(\s(?:src|href)=")\.\//g, (_, a, b) => `${a || b}/`)
+      const notFound = resolve(dist, '404.html')
+      if (existsSync(notFound)) writeFileSync(notFound, absolute(readFileSync(notFound, 'utf-8')))
+
+      const itemUrls = await writeItemPages(dist, absolute)
+
       // Sitemap generated from every indexable page so it can never drift from the site
       const today = new Date().toISOString().slice(0, 10)
       const lastmod = (f) => {
@@ -180,9 +209,61 @@ export function seoPlugin() {
       const freq = (f) => (/mandi|government-jobs|news/.test(f) || GALLERIES[f] ? 'daily' : f === 'index.html' ? 'weekly' : 'monthly')
       // Galleries change with the API, not with git, so their date is the build date.
       const lastmodFor = (f) => (GALLERIES[f] ? today : lastmod(f))
-      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        files.map((f) => `  <url><loc>${pageUrl(f, html[f])}</loc><lastmod>${lastmodFor(f)}</lastmod><changefreq>${freq(f)}</changefreq><priority>${prio(f)}</priority></url>`).join('\n') + '\n</urlset>\n'
-      writeFileSync(resolve(root, 'dist/sitemap.xml'), xml)
+      const xmlEsc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+      const rows = [
+        ...files.map((f) => `  <url><loc>${pageUrl(f, html[f])}</loc><lastmod>${lastmodFor(f)}</lastmod><changefreq>${freq(f)}</changefreq><priority>${prio(f)}</priority></url>`),
+        ...itemUrls.map((it) => `  <url><loc>${it.url}</loc><lastmod>${it.date || today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority>` +
+          (it.image ? `<image:image><image:loc>${xmlEsc(it.image)}</image:loc></image:image>` : '') + '</url>'),
+      ]
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
+        rows.join('\n') + '\n</urlset>\n'
+      writeFileSync(resolve(dist, 'sitemap.xml'), xml)
     },
   }
+}
+
+/**
+ * One page per design and prompt (see item-pages.js), plus their list in
+ * llms.txt for AI assistants. Returns the pages for the sitemap.
+ * If the API is down the build still succeeds, just without these pages.
+ */
+async function writeItemPages(dist, absolute) {
+  const templateFile = resolve(dist, 'templates/item.html')
+  if (!existsSync(templateFile)) return []
+  const template = absolute(readFileSync(templateFile, 'utf-8'))
+    .replace(/\s*<title>Item<\/title>/, '')
+    .replace(/\s*<meta name="robots" content="noindex">/, '')
+  rmSync(resolve(dist, 'templates'), { recursive: true, force: true })
+
+  const sections = [
+    { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage },
+    { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage },
+  ]
+  const written = []
+  const llms = []
+  for (const sec of sections) {
+    let items
+    try {
+      items = await fetchAll(CONTENT_API, sec.path, sec.key)
+    } catch (error) {
+      console.warn(`[seo] no item pages for ${sec.path}: ${error.message}`)
+      continue
+    }
+    const seen = new Set()
+    for (const item of items) {
+      const page = sec.page(item, items)
+      if (seen.has(page.path)) continue
+      seen.add(page.path)
+      const out = resolve(dist, `.${page.path}index.html`)
+      mkdirSync(resolve(out, '..'), { recursive: true })
+      writeFileSync(out, template.replace('<!--ITEM_HEAD-->', page.head).replace('<!--ITEM_MAIN-->', page.main))
+      written.push({ url: page.url, image: page.image, date: String(item.created_at || '').slice(0, 10) })
+    }
+    llms.push(`\n## ${sec.name} (one page each, updated daily)\n\n` +
+      items.map((it) => `- [${String(it.title).replace(/[\[\]\n]/g, ' ').trim()}](${SITE}${itemPath(sec.key === 'designs' ? MEHNDI_BASE : PROMPT_BASE, it, sec.key === 'designs' ? 'mehndi-design' : 'ai-prompt')})`).join('\n') + '\n')
+    console.log(`[seo] wrote ${seen.size} ${sec.name.toLowerCase()} pages`)
+  }
+  const llmsFile = resolve(dist, 'llms.txt')
+  if (llms.length && existsSync(llmsFile)) writeFileSync(llmsFile, readFileSync(llmsFile, 'utf-8').trimEnd() + '\n' + llms.join(''))
+  return written
 }

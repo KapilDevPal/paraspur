@@ -1,7 +1,7 @@
 /** /aiprompt/: AI photo prompts from the public Prompt AI API. */
 import { copyText, safeUrl, shareLink } from '../src/content-api.js';
 import { startGallery } from '../src/content-gallery.js';
-import { promptCard } from '../src/content-cards.js';
+import { promptCard, itemPath, PROMPT_BASE } from '../src/content-cards.js';
 
 const $ = (id) => document.getElementById(id);
 const TOOL_LINKS = {
@@ -58,7 +58,7 @@ $('dialog-copy').addEventListener('click', (event) => current && copyPrompt(curr
 
 $('dialog-share').addEventListener('click', async () => {
   if (!current) return;
-  const result = await shareLink(`${current.title} – AI Photo Prompt`, location.href);
+  const result = await shareLink(`${current.title} – AI Photo Prompt`, location.origin + itemPath(PROMPT_BASE, current, 'ai-prompt'));
   if (result === 'copied') {
     $('dialog-note').textContent = 'Link copied. Paste it in WhatsApp to share.';
     $('dialog-note').classList.remove('hidden');

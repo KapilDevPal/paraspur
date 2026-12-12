@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact Us - Paraspur.com | Editorial Desk & Directory Support</title>
-  <meta name="description" content="Contact the editorial team of Paraspur.com. Submit business listings, institutional updates, local news tips, or general inquiries for Paraspur block, Gonda district (UP).">
+  <title>Contact Paraspur.com – Add a Listing, News Tip or Correction</title>
+  <meta name="description" content="Contact Paraspur.com to add your shop or business, correct a school or hospital listing, or send local news from Paraspur block, Gonda (UP).">
   <link rel="canonical" href="https://paraspur.com/contact.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@
         "postalCode": "271504",
         "addressCountry": "IN"
       },
-      "email": "veerexa0@gmail.com"
+      "email": "akcatalystsoftware@gmail.com"
     }
   }
   </script>
@@ -60,26 +60,28 @@
           </div>
 
           <!-- Interactive Form -->
-          <form id="contact-form" class="space-y-4" onsubmit="handleContactSubmit(event)">
+          <form id="contact-form" class="space-y-4" novalidate>
+            <!-- Left empty by people; bots fill it -->
+            <div class="hidden" aria-hidden="true"><label>Website <input type="text" name="website" id="contact-website" tabindex="-1" autocomplete="off"></label></div>
             <div>
               <label for="contact-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Your Name *</label>
-              <input type="text" id="contact-name" required placeholder="Enter your full name" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
+              <input type="text" id="contact-name" name="full_name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Enter your full name" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="contact-email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Address *</label>
-                <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
+                <input type="email" id="contact-email" name="email" autocomplete="email" required maxlength="200" placeholder="name@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
               </div>
               <div>
                 <label for="contact-phone" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Phone Number</label>
-                <input type="tel" id="contact-phone" placeholder="+91 98765 43210" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
+                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" maxlength="20" placeholder="+91 98765 43210" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
               </div>
             </div>
 
             <div>
               <label for="contact-category" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Topic / Category *</label>
-              <select id="contact-category" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
+              <select id="contact-category" name="category" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition">
                 <option value="Business Listing">Add New Business / Shop Listing</option>
                 <option value="Directory Update">Update School / Hospital / Bank Data</option>
                 <option value="News Tip">Submit Local News / Event Announcement</option>
@@ -90,26 +92,29 @@
 
             <div>
               <label for="contact-message" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Message / Details *</label>
-              <textarea id="contact-message" required rows="4" placeholder="Provide full details, shop name, address, or details of updates..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition"></textarea>
+              <textarea id="contact-message" name="message" required minlength="10" maxlength="5000" rows="4" placeholder="Provide full details, shop name, address, or details of updates..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 focus:bg-white focus:border-primary-500 transition"></textarea>
             </div>
 
-            <button type="submit" class="w-full py-3.5 px-6 bg-primary-600 hover:bg-primary-700 text-white font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg shadow-primary-500/20">
+            <p id="contact-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3" role="alert"></p>
+
+            <button type="submit" id="contact-submit" class="w-full py-3.5 px-6 bg-primary-600 hover:bg-primary-700 text-white font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg shadow-primary-500/20">
               Submit Message →
             </button>
           </form>
 
-          <div id="form-success-banner" class="hidden p-5 bg-green-50 border border-green-200 rounded-2xl text-green-900 text-sm">
+          <div id="form-success-banner" class="hidden p-5 bg-green-50 border border-green-200 rounded-2xl text-green-900 text-sm" role="status" tabindex="-1">
             <div class="flex items-center gap-2 font-bold mb-1">
-              <span>✅ Message Prepared Successfully!</span>
+              <span id="form-success-title">✅ Message sent! / संदेश भेज दिया गया!</span>
             </div>
-            <p class="text-xs text-green-800">Your email client has been launched with your inquiry. Our editorial desk at <strong>veerexa0@gmail.com</strong> will respond within 24 to 48 hours.</p>
+            <p id="form-success-text" class="text-xs text-green-800">Thank you. Our team will reply to your email within 24 to 48 hours. धन्यवाद, हम 24–48 घंटे में जवाब देंगे।</p>
+            <button type="button" id="contact-again" class="mt-3 text-xs font-bold text-green-800 underline">Send another message</button>
           </div>
 
           <!-- Official Direct Email Highlight -->
           <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">Official Editorial Email</span>
-              <span id="email-text" class="text-xl md:text-2xl font-black text-primary-600 select-all break-all">veerexa0@gmail.com</span>
+              <span id="email-text" class="text-xl md:text-2xl font-black text-primary-600 select-all break-all">akcatalystsoftware@gmail.com</span>
             </div>
             <button id="copy-email-btn" class="w-full sm:w-auto px-5 py-3 bg-primary-600 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-primary-700 transition flex items-center justify-center space-x-2 shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
@@ -120,7 +125,7 @@
           <!-- Quick Mailto Actions by Topic -->
           <div class="space-y-3 pt-4 border-t border-slate-100">
             <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Quick Mail Templates:</h3>
-            <a href="mailto:veerexa0@gmail.com?subject=Business%20Listing%20Request%20-%20Paraspur.com&body=Hello%20Paraspur.com%20Team,%0A%0AI%20would%20like%20to%20list%20my%20business/shop.%0A%0ABusiness%20Name:%20%0ACategory:%20%0AAddress:%20%0APhone/Contact:%20" 
+            <a href="mailto:akcatalystsoftware@gmail.com?subject=Business%20Listing%20Request%20-%20Paraspur.com&body=Hello%20Paraspur.com%20Team,%0A%0AI%20would%20like%20to%20list%20my%20business/shop.%0A%0ABusiness%20Name:%20%0ACategory:%20%0AAddress:%20%0APhone/Contact:%20" 
                class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition group">
               <div>
                 <h4 class="text-xs font-bold text-slate-800 group-hover:text-primary-600">List My Shop or Business</h4>
@@ -129,7 +134,7 @@
               <span class="text-xs text-primary-600 font-bold">Open Email →</span>
             </a>
 
-            <a href="mailto:veerexa0@gmail.com?subject=News%20or%20Event%20Submission%20-%20Paraspur.com&body=Hello%20Paraspur.com%20Team,%0A%0AI%20have%20a%20local%20news%20tip/event%20to%20share.%0A%0AHeadline:%20%0ADetails:%20%0ALocation:%20" 
+            <a href="mailto:akcatalystsoftware@gmail.com?subject=News%20or%20Event%20Submission%20-%20Paraspur.com&body=Hello%20Paraspur.com%20Team,%0A%0AI%20have%20a%20local%20news%20tip/event%20to%20share.%0A%0AHeadline:%20%0ADetails:%20%0ALocation:%20" 
                class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 hover:bg-primary-50 border border-slate-200 hover:border-primary-200 transition group">
               <div>
                 <h4 class="text-xs font-bold text-slate-800 group-hover:text-primary-600">Submit Local News or Event</h4>
@@ -180,56 +185,6 @@
   <div id="footer-container"></div>
   <script type="module" src="src/main.js"></script>
 
-  <script>
-    function handleContactSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value;
-      const email = document.getElementById('contact-email').value;
-      const phone = document.getElementById('contact-phone').value || 'Not provided';
-      const category = document.getElementById('contact-category').value;
-      const message = document.getElementById('contact-message').value;
-
-      const subject = encodeURIComponent(`${category} - Paraspur.com [from ${name}]`);
-      const body = encodeURIComponent(
-        `Hello Paraspur.com Editorial Team,\n\n` +
-        `Sender Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Phone: ${phone}\n` +
-        `Category: ${category}\n\n` +
-        `Details / Message:\n${message}\n\n` +
-        `-- Sent via Paraspur.com Contact Desk`
-      );
-
-      // Trigger mail client
-      window.location.href = `mailto:veerexa0@gmail.com?subject=${subject}&body=${body}`;
-
-      // Show confirmation banner
-      const banner = document.getElementById('form-success-banner');
-      if (banner) {
-        banner.classList.remove('hidden');
-        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const copyBtn = document.getElementById('copy-email-btn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard.writeText('veerexa0@gmail.com').then(() => {
-            copyBtn.innerHTML = `
-              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-              <span>Copied!</span>
-            `;
-            setTimeout(() => {
-              copyBtn.innerHTML = `
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                <span>Copy Email</span>
-              `;
-            }, 2500);
-          });
-        });
-      }
-    });
-  </script>
+  <script type="module" src="src/contact.js"></script>
 </body>
 </html>

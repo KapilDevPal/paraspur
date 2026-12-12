@@ -90,7 +90,7 @@ export const Header = `
       <button id="mobile-search-btn" type="button" class="p-2.5 text-slate-600 bg-slate-100 rounded-xl hover:bg-secondary-50 hover:text-secondary-700 transition" aria-label="Search" aria-controls="mobile-search-bar">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </button>
-      <a href="/contact.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-secondary-800 text-white text-[13px] font-bold rounded-xl hover:bg-secondary-900 transition shadow-sm">
+      <a href="/contact.html?topic=listing" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-secondary-800 text-white text-[13px] font-bold rounded-xl hover:bg-secondary-900 transition shadow-sm">
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11v4h-2v-4H7v-2h4V7h2v4h4v2h-4z"/></svg>
         Add a Listing
       </a>
@@ -176,7 +176,7 @@ export const Header = `
         <a href="/info/pin-code.html" class="hover:text-primary-600">Pin Code</a>
         <a href="/contact.html" class="text-primary-600 hover:underline">Contact</a>
       </div>
-      <a href="/contact.html" class="block w-full py-3 text-center bg-secondary-800 text-white text-sm font-bold rounded-xl hover:bg-secondary-900 transition">+ Add a Listing <span class="font-semibold opacity-80" lang="hi">· अपनी दुकान जोड़ें</span></a>
+      <a href="/contact.html?topic=listing" class="block w-full py-3 text-center bg-secondary-800 text-white text-sm font-bold rounded-xl hover:bg-secondary-900 transition">+ Add a Listing <span class="font-semibold opacity-80" lang="hi">· अपनी दुकान जोड़ें</span></a>
 
     </div>
   </div>
@@ -229,7 +229,7 @@ export const Footer = `
         </p>
         <div class="mt-6 text-xs text-slate-400 space-y-1">
           <p>📍 <strong>Block HQ:</strong> Paraspur, Gonda (UP) - 271504</p>
-          <p>✉️ <strong>Editorial:</strong> veerexa0@gmail.com</p>
+          <p>✉️ <strong>Editorial:</strong> akcatalystsoftware@gmail.com</p>
         </div>
       </div>
       <div>

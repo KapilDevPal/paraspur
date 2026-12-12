@@ -59,6 +59,9 @@ const manual = {
         agri_equipment: resolve(__dirname, 'agriculture/farm-equipment-gonda.html'),
         agri_equipment_paraspur: resolve(__dirname, 'agriculture/farm-equipment-paraspur.html'),
         mehndi_admin: resolve(__dirname, 'mehndi/admin.html'),
+        // noindex pages built only to be reused: the 404 page and the design/prompt page template
+        not_found: resolve(__dirname, '404.html'),
+        item_template: resolve(__dirname, 'templates/item.html'),
 }
 
 // Auto-register every indexable page so new pages are built (and land in the sitemap) without editing this list

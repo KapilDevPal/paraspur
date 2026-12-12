@@ -25,7 +25,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
   <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3476842786908483" crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-50">
   <div id="header-container"></div>
@@ -378,7 +377,7 @@
               </span>
             </a>
           </div>
-          <a href="/contact.html" class="mt-4 flex items-center justify-between gap-4 p-4 rounded-2xl border-2 border-dashed border-secondary-600/30 text-secondary-800 hover:bg-secondary-50 transition">
+          <a href="/contact.html?topic=listing" class="mt-4 flex items-center justify-between gap-4 p-4 rounded-2xl border-2 border-dashed border-secondary-600/30 text-secondary-800 hover:bg-secondary-50 transition">
             <span><span class="block font-bold">Own a shop, school or clinic in Paraspur?</span><span class="block text-sm text-slate-600" lang="hi">अपनी दुकान या संस्था मुफ़्त में जोड़ें</span></span>
             <span class="shrink-0 px-4 py-2 bg-secondary-800 text-white text-sm font-bold rounded-xl">+ Add a Listing</span>
           </a>
@@ -469,7 +468,7 @@
           <svg class="w-56 h-3 mt-1 text-primary-400" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M2 9C60 3 130 2 218 6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
           <p class="text-lg text-secondary-100 mt-2" lang="hi">मिलकर बनाएं बेहतर परसपुर – अपनी जानकारी, दुकान या खबर हमें भेजें।</p>
         </div>
-        <a href="/contact.html" class="relative shrink-0 inline-flex items-center gap-2 px-6 py-3.5 bg-white text-secondary-900 font-bold rounded-xl hover:bg-secondary-50 transition">+ Add a Listing</a>
+        <a href="/contact.html?topic=listing" class="relative shrink-0 inline-flex items-center gap-2 px-6 py-3.5 bg-white text-secondary-900 font-bold rounded-xl hover:bg-secondary-50 transition">+ Add a Listing</a>
       </div>
     </section>
   </main>
@@ -483,17 +482,34 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Paraspur Gonda Directory",
-    "description": "The complete local information portal for Paraspur, Gonda, Uttar Pradesh.",
-    "url": "https://paraspur.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Paraspur",
-      "addressRegion": "UP",
-      "postalCode": "271504",
-      "addressCountry": "IN"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://paraspur.com/#org",
+        "name": "Paraspur.com",
+        "alternateName": ["Paraspur Gonda Directory", "परसपुर डॉट कॉम"],
+        "url": "https://paraspur.com/",
+        "logo": "https://paraspur.com/icon-512.png",
+        "email": "akcatalystsoftware@gmail.com",
+        "areaServed": [{ "@type": "Place", "name": "Paraspur, Gonda, Uttar Pradesh" }],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Paraspur",
+          "addressRegion": "Uttar Pradesh",
+          "postalCode": "271504",
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://paraspur.com/#website",
+        "name": "Paraspur.com",
+        "url": "https://paraspur.com/",
+        "inLanguage": ["en-IN", "hi-IN"],
+        "publisher": { "@id": "https://paraspur.com/#org" },
+        "description": "Local information portal for Paraspur, Gonda (UP): schools, hospitals, villages, mandi prices, plus free mehndi designs and AI photo prompts."
+      }
+    ]
   }
   </script>
 </body>

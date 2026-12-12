@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Paraspur.com</title>
+  <meta name="description" content="This page could not be found on Paraspur.com.">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <script>
+    // A design or prompt added after the last daily build has no page yet:
+    // find it in the API by the 8-character id at the end of the link and
+    // open it in the gallery instead.
+    (function () {
+      var m = location.pathname.match(/^\/(mehndi\/design|aiprompt)\/(?:([a-z0-9-]*)-)?([0-9a-f]{8})\/?$/);
+      if (!m) return;
+      document.documentElement.classList.add('finding-item');
+      var mehndi = m[1] === 'mehndi/design';
+      var base = '/' + m[1] + '/';
+      var api = 'https://mandirpedia.com/api/v1' + (mehndi ? '/mehndi/designs' : '/prompt_ai/prompts');
+      var key = mehndi ? 'designs' : 'prompts';
+      var words = (m[2] || '').replace(/-/g, ' ');
+      function find(url) {
+        return fetch(url, { headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (data) {
+            return (data[key] || []).filter(function (it) { return String(it.id).indexOf(m[3]) === 0; })[0];
+          })
+          .catch(function () { return null; });
+      }
+      find(api + '?per_page=50')
+        .then(function (it) { return it || (words ? find(api + '?per_page=50&query=' + encodeURIComponent(words)) : null); })
+        .then(function (it) { location.replace(base + (it ? '?id=' + encodeURIComponent(it.id) : '')); });
+    })();
+  </script>
+  <style>.finding-item main > * { display: none } .finding-item main::before { content: 'Opening…'; display: block; text-align: center; padding: 6rem 1rem; color: #64748b }</style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+  <div id="header-container"></div>
+
+  <main class="py-16 md:py-24">
+    <div class="container mx-auto px-4 max-w-3xl text-center">
+      <p class="text-7xl font-display font-black text-primary-600">404</p>
+      <h1 class="text-3xl md:text-4xl font-display font-black text-slate-900 mt-4">Page not found</h1>
+      <p class="text-lg text-slate-600 mt-3" lang="hi">यह पेज नहीं मिला।</p>
+      <p class="text-slate-600 mt-4">The page may have moved. Try the search at the top, or pick one of these:</p>
+
+      <div class="grid sm:grid-cols-2 gap-3 mt-8 text-left">
+        <a href="/" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-primary-500 transition"><span class="block font-bold text-slate-900">Home</span><span class="text-sm text-slate-500">Paraspur, Gonda – everything in one place</span></a>
+        <a href="/mehndi/design/" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-[#651F2B] transition"><span class="block font-bold text-slate-900">Mehndi designs</span><span class="text-sm text-slate-500" lang="hi">मेहंदी डिज़ाइन</span></a>
+        <a href="/aiprompt/" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-[#3A0CA3] transition"><span class="block font-bold text-slate-900">AI photo prompts</span><span class="text-sm text-slate-500" lang="hi">एआई फोटो प्रॉम्प्ट</span></a>
+        <a href="/agriculture/mandi-bhav.html" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-primary-500 transition"><span class="block font-bold text-slate-900">Mandi bhav today</span><span class="text-sm text-slate-500" lang="hi">आज का मंडी भाव</span></a>
+        <a href="/directory/schools.html" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-primary-500 transition"><span class="block font-bold text-slate-900">Schools in Paraspur</span><span class="text-sm text-slate-500">Directory</span></a>
+        <a href="/contact.html" class="p-4 bg-white rounded-2xl border border-slate-200 hover:border-primary-500 transition"><span class="block font-bold text-slate-900">Contact us</span><span class="text-sm text-slate-500">Report a broken link</span></a>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

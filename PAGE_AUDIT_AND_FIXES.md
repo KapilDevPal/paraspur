@@ -24,7 +24,7 @@ This document provides a complete record of all audits, policy issue analyses, a
 | :--- | :--- | :--- | :--- |
 | [index.html](file:///home/kapil-dev-pal/Desktop/paraspur/index.html) | Homepage | ✅ Active | Local hero, verified block statistics (64 Gram Panchayats, 88 Villages), market shortcuts, clean layout |
 | [about-website.html](file:///home/kapil-dev-pal/Desktop/paraspur/about-website.html) | Trust / E-E-A-T | ✅ Active | Clear mission, editorial guidelines, ground-level verification protocol, physical presence in Paraspur Block, Gonda (UP) |
-| [contact.html](file:///home/kapil-dev-pal/Desktop/paraspur/contact.html) | Trust / E-E-A-T | ✅ Active | Working interactive inquiry form, official email (`veerexa0@gmail.com`), physical office address, 24-48h SLA |
+| [contact.html](file:///home/kapil-dev-pal/Desktop/paraspur/contact.html) | Trust / E-E-A-T | ✅ Active | Working interactive inquiry form, official email (`akcatalystsoftware@gmail.com`), physical office address, 24-48h SLA |
 | [privacy-policy.html](file:///home/kapil-dev-pal/Desktop/paraspur/privacy-policy.html) | Policy | ✅ Compliant | Full Google AdSense DART cookie disclosure, CCPA, and GDPR disclosures |
 | [terms.html](file:///home/kapil-dev-pal/Desktop/paraspur/terms.html) | Policy | ✅ Compliant | User terms, directory submission guidelines, and copyright policies |
 | [disclaimer.html](file:///home/kapil-dev-pal/Desktop/paraspur/disclaimer.html) | Policy | ✅ Compliant | Information accuracy disclaimers and third-party link policies |

@@ -48,6 +48,31 @@
   .hero-gradient {
     background: linear-gradient(135deg, #f97e07 0%, #dd5d02 100%);
   }
+  /* Header menu links; .is-active is set by main.js for the current section */
+  .nav-link {
+    @apply relative px-2 py-2 text-[14px] font-semibold text-slate-700 hover:text-secondary-800 transition;
+  }
+  .nav-link.is-active,
+  [data-nav].is-active > .nav-link {
+    @apply text-secondary-800;
+  }
+  .nav-link.is-active::after,
+  [data-nav].is-active > .nav-link::after {
+    content: "";
+    @apply absolute left-2 right-2 -bottom-0.5 h-0.5 rounded-full bg-secondary-700;
+  }
+  /* Tap-to-open for touch screens, where hover styles don't apply (main.js) */
+  [data-nav].is-open > .nav-drop {
+    @apply opacity-100 visible;
+  }
+  /* Orange hand-drawn underline under section headings, as in the design */
+  .heading-mark {
+    @apply relative inline-block pb-2;
+  }
+  .heading-mark::after {
+    content: "";
+    @apply absolute left-0 bottom-0 h-1 w-12 rounded-full bg-primary-500;
+  }
   .glass-card {
     @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl;
   }

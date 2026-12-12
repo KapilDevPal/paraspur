@@ -1,95 +1,121 @@
-export const Header = `
-<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200">
-  <div class="container mx-auto px-4 h-20 flex items-center justify-between">
-    <a href="/" class="flex items-center space-x-2">
-      <span class="text-2xl font-display font-black text-primary-600">PARASPUR</span>
-      <span class="text-xs font-bold text-slate-500 tracking-widest uppercase mt-1">Gonda, UP</span>
-    </a>
-    <nav class="hidden lg:flex items-center space-x-6">
-      <a href="/" class="text-xs font-bold text-slate-600 hover:text-primary-600 uppercase tracking-wider transition">Home</a>
-      <div class="relative group">
-        <button class="text-xs font-bold text-slate-600 hover:text-primary-600 flex items-center uppercase tracking-wider transition">
-          Directory
-          <svg class="ml-1 w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
-        </button>
-        <div class="absolute top-full left-0 mt-2 w-64 bg-white shadow-2xl rounded-2xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left scale-95 group-hover:scale-100">
-          <div class="py-3 px-1 max-h-[70vh] overflow-y-auto custom-scrollbar">
-            <a href="/directory/schools.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏫 Schools in Paraspur</a>
-            <a href="/directory/hospitals.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏥 Hospitals & CHC</a>
-            <a href="/directory/colleges.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🎓 Colleges & Institutes</a>
-            <a href="/directory/banks.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏦 Banks & ATMs</a>
-            <a href="/mehndi/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🌸 Mehndi Designs & Tutorials</a>
-            <a href="/mehndi/design/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🖐️ Mehndi Design Gallery</a>
-            <a href="/aiprompt/" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">✨ AI Photo Prompts</a>
-            <a href="/directory/libraries.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">📚 Libraries & Study Centers</a>
-            <a href="/directory/temples.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🛕 Temples & Heritage</a>
-            <a href="/paraspur-market.html" class="block px-4 py-2.5 text-[13px] font-bold text-slate-900 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🛍️ Paraspur Market Guide</a>
-            <a href="/directory/businesses.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏪 Shops & Services</a>
-            <a href="/directory/jobs.html" class="block px-4 py-2.5 text-[13px] font-semibold text-slate-600 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">💼 Local Jobs & Careers</a>
-            <a href="/directory/government-jobs.html" class="block px-4 py-2.5 text-[13px] font-bold text-primary-600 hover:bg-primary-50 rounded-xl transition">🏛️ Govt Jobs & Exams</a>
-            <a href="/villages/index.html" class="block px-4 py-2.5 text-[13px] font-bold text-slate-900 border-t border-slate-50 mt-2 hover:bg-primary-50 hover:text-primary-600 rounded-xl transition">🏡 Village & Gram Panchayat Directory</a>
+// ---------------------------------------------------------------- header helpers
+const caret = '<svg class="w-3 h-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/></svg>';
+
+/** A desktop menu with a dropdown. items: [href, emoji, label, hindi?] */
+const menu = (label, match, items, wide = false) => `
+      <div class="relative group" data-nav="${match}">
+        <button type="button" class="nav-link flex items-center gap-1" aria-haspopup="true" aria-expanded="false">${label} ${caret}</button>
+        <div class="nav-drop absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition duration-150 z-50">
+          <div class="${wide ? 'w-[520px] grid grid-cols-2' : 'w-72'} gap-x-1 p-2 bg-white rounded-2xl shadow-2xl ring-1 ring-slate-900/5 max-h-[75vh] overflow-y-auto custom-scrollbar">
+            ${items.map(([href, emoji, text, hi]) => `<a href="${href}" class="flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-secondary-50 transition"><span class="text-lg leading-none mt-0.5">${emoji}</span><span><span class="block text-[13px] font-semibold text-slate-800">${text}</span>${hi ? `<span class="block text-[11px] text-slate-500" lang="hi">${hi}</span>` : ''}</span></a>`).join('')}
           </div>
         </div>
-      </div>
-      <a href="/paraspur-market.html" class="text-xs font-bold text-slate-600 hover:text-primary-600 uppercase tracking-wider transition">Market</a>
-      <a href="/agriculture/index.html" class="text-xs font-bold text-green-700 hover:text-green-800 uppercase tracking-wider transition">Agriculture & Mandi</a>
-      <a href="/directory/temples.html" class="text-xs font-bold text-amber-700 hover:text-amber-800 uppercase tracking-wider transition">Heritage & Sukarkhet</a>
-      <a href="/gonda/index.html" class="text-xs font-bold text-slate-600 hover:text-primary-600 uppercase tracking-wider transition">Gonda Guide</a>
-      <a href="/blog/index.html" class="text-xs font-bold text-slate-600 hover:text-primary-600 uppercase tracking-wider transition">Blogs</a>
-      <a href="/info/news.html" class="text-xs font-bold text-slate-600 hover:text-primary-600 uppercase tracking-wider transition">News</a>
-    </nav>
+      </div>`;
 
-    <!-- Search Bar -->
-    <div class="flex-1 max-w-sm mx-8 relative hidden md:block" id="search-root">
-      <div class="relative group">
-        <input 
-          type="text" 
-          id="global-search-input"
-          placeholder="Search schools, hospitals, market, villages..." 
-          class="w-full h-11 pl-11 pr-4 bg-slate-50 border-none rounded-2xl text-xs font-medium focus:ring-2 focus:ring-primary-500/20 focus:bg-white transition-all"
-        >
-        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary-500 transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-        </span>
-      </div>
-      <!-- Search Results Dropdown -->
-      <div id="search-results" class="absolute top-full left-0 right-0 mt-3 bg-white border border-slate-100 shadow-2xl rounded-2xl overflow-hidden hidden animate-in fade-in slide-in-from-top-2 duration-300 z-[100]">
+const DIRECTORY = [
+  ['/directory/schools.html', '🏫', 'Schools', 'स्कूल'],
+  ['/directory/hospitals.html', '🏥', 'Hospitals & CHC', 'अस्पताल'],
+  ['/directory/colleges.html', '🎓', 'Colleges & Institutes', 'कॉलेज'],
+  ['/directory/banks.html', '🏦', 'Banks & ATMs', 'बैंक'],
+  ['/paraspur-market.html', '🛍️', 'Paraspur Market Guide', 'परसपुर बाज़ार'],
+  ['/directory/businesses.html', '🏪', 'Shops & Services', 'दुकानें'],
+  ['/directory/restaurants-paraspur.html', '🍛', 'Restaurants & Food', 'खाना'],
+  ['/directory/best-beauty-parlour-in-paraspur.html', '💄', 'Beauty Parlours', 'ब्यूटी पार्लर'],
+  ['/directory/wedding-photographers-paraspur.html', '📸', 'Wedding Photographers', 'फोटो स्टूडियो'],
+  ['/directory/libraries.html', '📚', 'Libraries & Study Centres', 'लाइब्रेरी'],
+  ['/directory/temples.html', '🛕', 'Temples & Heritage', 'मंदिर'],
+  ['/directory/jobs.html', '💼', 'Local Jobs', 'नौकरी'],
+  ['/directory/government-jobs.html', '🏛️', 'Govt Jobs & Exams', 'सरकारी नौकरी'],
+  ['/villages/index.html', '🏡', 'All 91 Villages', 'गाँव और ग्राम पंचायत'],
+];
+const AGRICULTURE = [
+  ['/agriculture/mandi-bhav.html', '📈', 'Today’s Mandi Bhav', 'आज का मंडी भाव'],
+  ['/agriculture/index.html', '🌾', 'Agriculture Hub', 'कृषि केंद्र'],
+  ['/agriculture/seeds-gonda.html', '🌱', 'Seeds & Farming Guide', 'बीज और खेती'],
+  ['/agriculture/farm-equipment-paraspur.html', '🚜', 'Farm Equipment – Paraspur', 'कृषि यंत्र'],
+  ['/agriculture/farm-equipment-gonda.html', '🛠️', 'Farm Equipment – Gonda'],
+  ['/directory/agriculture.html', '📍', 'Kisan Sewa Kendra & Fertiliser', 'खाद-बीज की दुकानें'],
+];
+const MEHNDI = [
+  ['/mehndi/design/', '🖐️', 'Mehndi Design Gallery', 'मेहंदी डिज़ाइन'],
+  ['/mehndi/', '▶️', 'Designs & Tutorials', 'मेहंदी सीखें'],
+  ['/directory/bridal-makeup-in-paraspur.html', '👰', 'Bridal Makeup in Paraspur', 'दुल्हन मेकअप'],
+  ['/directory/wedding-shopping-in-paraspur.html', '🛒', 'Wedding Shopping', 'शादी की खरीदारी'],
+];
+const AI_PROMPTS = [
+  ['/aiprompt/', '✨', 'Browse AI Photo Prompts', 'एआई फोटो प्रॉम्प्ट'],
+  ['https://play.google.com/store/apps/details?id=com.trendingaiprompt.app', '📱', 'Get the Android App', 'ऐप डाउनलोड करें'],
+];
+const NEWS = [
+  ['/info/news.html', '📰', 'Local News', 'ताज़ा खबरें'],
+  ['/blog/index.html', '✍️', 'Blogs & Guides', 'ब्लॉग'],
+  ['/gonda/index.html', '🗺️', 'Gonda District Guide', 'गोंडा जिला'],
+  ['/lucknow/index.html', '🏛️', 'Lucknow Guide', 'लखनऊ'],
+  ['/info/history.html', '📜', 'History of Paraspur', 'इतिहास'],
+  ['/devotional/index.html', '🙏', 'Bhakti Corner', 'भक्ति'],
+];
+
+const logo = `
+    <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="Paraspur.com home">
+      <svg viewBox="0 0 48 48" class="w-11 h-11" aria-hidden="true">
+        <defs><clipPath id="pp-logo"><circle cx="24" cy="24" r="21"/></clipPath></defs>
+        <circle cx="24" cy="24" r="23" fill="#fff" stroke="#1f5c34" stroke-width="2"/>
+        <g clip-path="url(#pp-logo)">
+          <rect width="48" height="48" fill="#fff4e0"/>
+          <circle cx="24" cy="25" r="9" fill="#f97e07"/>
+          <path d="M0 29c8-5 16-5 24 0s16 5 24 0v19H0z" fill="#3aaa55"/>
+          <path d="M0 35c8-4 16-4 24 0s16 4 24 0v13H0z" fill="#235730"/>
+          <path d="M6 41c6-3 12-3 18 0M24 41c6-3 12-3 18 0" stroke="#5ecd7a" stroke-width="1.4" fill="none"/>
+        </g>
+      </svg>
+      <span class="leading-none">
+        <span class="block text-[22px] font-display font-black tracking-tight text-secondary-800">PARASPUR</span>
+        <span class="block text-[10px] font-semibold italic text-slate-500 mt-0.5">Your town. Your people. Your place.</span>
+      </span>
+    </a>`;
+
+export const Header = `
+<header class="sticky top-0 z-50 w-full bg-white border-b border-slate-200/80">
+  <div class="container mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
+    ${logo}
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-3" aria-label="Main">
+      <a href="/" class="nav-link" data-nav="/">Explore</a>
+      ${menu('Directory', '/directory/ /villages/ /paraspur-market', DIRECTORY, true)}
+      ${menu('Agriculture', '/agriculture/', AGRICULTURE)}
+      ${menu('Mehndi', '/mehndi/', MEHNDI)}
+      ${menu('AI Prompts', '/aiprompt/', AI_PROMPTS)}
+      ${menu('News', '/info/ /blog/ /gonda/ /lucknow/', NEWS)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <button id="mobile-search-btn" type="button" class="p-2.5 text-slate-600 bg-slate-100 rounded-xl hover:bg-secondary-50 hover:text-secondary-700 transition" aria-label="Search" aria-controls="mobile-search-bar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </button>
+      <a href="/contact.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 bg-secondary-800 text-white text-[13px] font-bold rounded-xl hover:bg-secondary-900 transition shadow-sm">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 11v4h-2v-4H7v-2h4V7h2v4h4v2h-4z"/></svg>
+        Add a Listing
+      </a>
+      <button id="mobile-menu-btn" type="button" class="p-2.5 text-slate-600 bg-slate-100 rounded-xl lg:hidden hover:bg-secondary-50 hover:text-secondary-700 transition" aria-label="Menu" aria-controls="mobile-menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search (all screen sizes) -->
+  <div id="mobile-search-bar" class="hidden bg-white border-t border-slate-100 py-4">
+    <div class="container mx-auto px-4 max-w-2xl relative" id="search-root">
+      <input type="search" id="global-search-input" placeholder="Search schools, hospitals, villages, mandi… / खोजें" autocomplete="off"
+        class="w-full h-12 pl-11 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-secondary-600/20 focus:bg-white" aria-label="Search Paraspur.com">
+      <span class="absolute left-8 top-1/2 -translate-y-1/2 text-slate-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </span>
+      <div id="search-results" class="absolute top-full left-4 right-4 mt-2 bg-white border border-slate-100 shadow-2xl rounded-2xl overflow-hidden hidden z-[100]">
         <div class="py-2" id="search-results-list"></div>
       </div>
     </div>
-
-    <div class="flex items-center space-x-2">
-      <button id="mobile-search-btn" class="p-2.5 text-slate-600 bg-slate-50 rounded-xl md:hidden hover:bg-primary-50 hover:text-primary-600 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-      </button>
-      <button id="mobile-menu-btn" class="p-2.5 text-slate-600 bg-slate-50 rounded-xl lg:hidden hover:bg-primary-50 hover:text-primary-600 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-      </button>
-      <a href="/contact.html" class="hidden sm:inline-flex px-6 py-3 bg-primary-600 text-white text-[11px] font-black uppercase tracking-widest rounded-xl hover:bg-primary-700 shadow-lg shadow-primary-500/20 transition-all hover:-translate-y-0.5">Contact Us</a>
-    </div>
   </div>
 
-  <!-- Mobile Search Bar -->
-  <div id="mobile-search-bar" class="hidden md:hidden bg-white border-t border-slate-100 p-4 animate-in slide-in-from-top duration-300">
-    <div class="relative" id="mobile-search-root">
-      <input 
-        type="text" 
-        id="mobile-search-input"
-        placeholder="Search schools, hospitals, villages..." 
-        class="w-full h-11 pl-11 pr-4 bg-slate-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary-500/20 rotate-0 transition-all font-medium"
-      >
-      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-      </span>
-      <!-- Mobile Search Results -->
-      <div id="mobile-search-results" class="absolute top-full left-0 right-0 mt-3 bg-white border border-slate-100 shadow-2xl rounded-2xl overflow-hidden hidden z-[100]">
-        <div class="py-2" id="mobile-search-results-list"></div>
-      </div>
-    </div>
-  </div>
-  
   <!-- Mobile Menu Drawer -->
-  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 fixed inset-x-0 top-20 bottom-16 z-[9998] overflow-y-auto shadow-2xl animate-in slide-in-from-top duration-300">
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 fixed inset-x-0 top-[72px] bottom-16 md:bottom-0 z-[9998] overflow-y-auto shadow-2xl animate-in slide-in-from-top duration-300">
     <div class="p-5 space-y-6">
       
       <!-- Drawer Header Bar -->
@@ -150,6 +176,7 @@ export const Header = `
         <a href="/info/pin-code.html" class="hover:text-primary-600">Pin Code</a>
         <a href="/contact.html" class="text-primary-600 hover:underline">Contact</a>
       </div>
+      <a href="/contact.html" class="block w-full py-3 text-center bg-secondary-800 text-white text-sm font-bold rounded-xl hover:bg-secondary-900 transition">+ Add a Listing <span class="font-semibold opacity-80" lang="hi">· अपनी दुकान जोड़ें</span></a>
 
     </div>
   </div>

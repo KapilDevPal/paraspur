@@ -93,6 +93,30 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Highlight the header menu for the current section (data-nav lists path prefixes)
+  const sitePath = basePath ? pathname.slice(basePath.length) || '/' : pathname;
+  document.querySelectorAll('header [data-nav]').forEach((el) => {
+    const prefixes = el.getAttribute('data-nav').split(' ');
+    const hit = prefixes.some((p) => (p === '/' ? sitePath === '/' || sitePath === '/index.html' : sitePath.startsWith(p)));
+    if (hit) el.classList.add('is-active');
+  });
+
+  // Header dropdowns: tap/click toggles them (touch screens have no hover)
+  const dropdowns = document.querySelectorAll('header [data-nav] > button[aria-haspopup]');
+  const closeDropdowns = (except) => dropdowns.forEach((b) => {
+    if (b === except) return;
+    b.parentElement.classList.remove('is-open');
+    b.setAttribute('aria-expanded', 'false');
+  });
+  dropdowns.forEach((btn) => btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closeDropdowns(btn);
+    const open = btn.parentElement.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  }));
+  document.addEventListener('click', (e) => { if (!e.target.closest('header [data-nav]')) closeDropdowns(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDropdowns(); });
+
   // Active state highlighter for Mobile Bottom Navigation
   const bottomNavItems = document.querySelectorAll('[data-bottom-nav]');
   bottomNavItems.forEach(item => {
@@ -139,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Search Logic
   const categoryColors = {
-    'Blog':      { bg: 'bg-accent-50',   text: 'text-accent-700'  },
+    'Blog':      { bg: 'bg-amber-50',    text: 'text-amber-700'  },
     'Education': { bg: 'bg-blue-50',     text: 'text-blue-700'    },
     'Health':    { bg: 'bg-green-50',    text: 'text-green-700'   },
     'Jobs':      { bg: 'bg-orange-50',   text: 'text-orange-700'  },
@@ -154,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const highlight = (text, query) => {
     if (!query) return text;
     const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-    return text.replace(re, '<mark class="bg-accent-100 text-accent-900 rounded px-0.5">$1</mark>');
+    return text.replace(re, '<mark class="bg-primary-100 text-primary-900 rounded px-0.5">$1</mark>');
   };
 
   const initSearch = async () => {
@@ -166,10 +190,11 @@ document.addEventListener('DOMContentLoaded', () => {
         root: document.querySelector('#search-root')
       },
       {
-        input: document.querySelector('#mobile-search-input'),
-        results: document.querySelector('#mobile-search-results'),
-        list: document.querySelector('#mobile-search-results-list'),
-        root: document.querySelector('#mobile-search-root')
+        // Big search box on the home page hero
+        input: document.querySelector('#hero-search-input'),
+        results: document.querySelector('#hero-search-results'),
+        list: document.querySelector('#hero-search-results-list'),
+        root: document.querySelector('#hero-search-root')
       }
     ];
     
@@ -253,6 +278,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ).slice(0, 8);
 
         showResults(matches, query);
+      });
+
+      pair.input.closest('form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const first = getItems()[Math.max(activeIndex, 0)];
+        if (first) first.click();
+        else pair.input.dispatchEvent(new Event('input'));
       });
 
       // Keyboard navigation

@@ -4,11 +4,17 @@ import { startGallery } from '../src/content-gallery.js';
 
 const $ = (id) => document.getElementById(id);
 const TOOL_LINKS = {
-  chatgpt: 'https://chatgpt.com/',
-  gemini: 'https://gemini.google.com/',
-  midjourney: 'https://www.midjourney.com/',
+  chatgpt: ['ChatGPT', 'https://chatgpt.com/'],
+  gemini: ['Gemini', 'https://gemini.google.com/'],
+  midjourney: ['Midjourney', 'https://www.midjourney.com/'],
+  sora: ['Sora', 'https://sora.chatgpt.com/'],
 };
-const toolLink = (tool) => TOOL_LINKS[String(tool || '').trim().toLowerCase()] || '';
+/** First known tool in e.g. "ChatGPT, Gemini" → ["ChatGPT", url], or null. */
+const firstTool = (tools) =>
+  String(tools || '')
+    .split(/,|\/|\||&|\band\b/i)
+    .map((t) => TOOL_LINKS[t.trim().toLowerCase()])
+    .find(Boolean) || null;
 const prompts = new Map();
 let current = null;
 
@@ -58,10 +64,10 @@ function fillDialog(p) {
   $('dialog-category').textContent = [p.category?.name, p.ai_tool && `Works with ${p.ai_tool}`].filter(Boolean).join(' · ');
   $('dialog-description').textContent = p.description || '';
   $('dialog-prompt').textContent = p.prompt;
-  const link = toolLink(p.ai_tool);
-  $('dialog-tool').classList.toggle('hidden', !link);
-  $('dialog-tool').href = link || '#';
-  $('dialog-tool').textContent = `Open ${p.ai_tool || ''}`;
+  const tool = firstTool(p.ai_tool);
+  $('dialog-tool').classList.toggle('hidden', !tool);
+  $('dialog-tool').href = tool ? tool[1] : '#';
+  $('dialog-tool').textContent = tool ? `Open ${tool[0]}` : '';
   $('dialog-note').classList.add('hidden');
 }
 

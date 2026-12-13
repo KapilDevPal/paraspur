@@ -77,3 +77,28 @@
     @apply bg-white/80 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl;
   }
 }
+
+/* ---- Mehndi design + AI prompt galleries (app-style layout) ---- */
+/* Popup for one item: a bottom sheet on phones, a centred box from md up. */
+dialog.sheet {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  border-radius: 1.5rem 1.5rem 0 0;
+  overscroll-behavior: contain;
+}
+@media (min-width: 768px) {
+  dialog.sheet {
+    margin: auto;
+    width: min(94vw, 760px);
+    max-height: 90dvh;
+    border-radius: 1.5rem;
+  }
+}
+dialog.sheet[open] { animation: sheet-up .22s ease-out; }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } }
+html:has(dialog.sheet[open]) { overflow: hidden; }
+/* Category rail scrolls on its own without a visible bar. */
+.rail { scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }

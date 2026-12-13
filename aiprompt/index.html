@@ -11,15 +11,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://ik.imagekit.io" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#5B3DF5">
+  <!-- Machine-readable copies for AI assistants and agents (written at build time by seo-plugin.js) -->
+  <link rel="alternate" type="application/json" href="https://paraspur.com/aiprompt/prompts.json" title="All AI photo prompts (JSON)">
+  <link rel="alternate" type="text/markdown" href="https://paraspur.com/aiprompt/index.md" title="All AI photo prompts (Markdown)">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
+    "@id": "https://paraspur.com/aiprompt/#page",
     "name": "AI Photo Prompts",
     "alternateName": "एआई फोटो प्रॉम्प्ट",
+    "headline": "Free AI photo editing prompts for ChatGPT, Gemini and Midjourney",
     "inLanguage": ["en", "hi"],
-    "description": "Free AI photo prompts for ChatGPT, Gemini and Midjourney.",
-    "url": "https://paraspur.com/aiprompt/"
+    "description": "Free, ready-made AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora: couple, wedding, festival, royal portrait and anime looks. Copy a prompt, add your own photo in the AI app and paste it.",
+    "url": "https://paraspur.com/aiprompt/",
+    "dateModified": "__BUILD_DATE__",
+    "isAccessibleForFree": true,
+    "about": [
+      { "@type": "Thing", "name": "AI photo editing" },
+      { "@type": "Thing", "name": "Prompt engineering" },
+      { "@type": "SoftwareApplication", "name": "ChatGPT" },
+      { "@type": "SoftwareApplication", "name": "Google Gemini" }
+    ],
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["#page-title", "#quick-answer"] },
+    "isPartOf": { "@type": "WebSite", "name": "Paraspur.com", "url": "https://paraspur.com/" },
+    "publisher": { "@type": "Organization", "name": "Paraspur.com", "url": "https://paraspur.com/", "logo": { "@type": "ImageObject", "url": "https://paraspur.com/icon-512.png" } },
+    "relatedLink": ["https://play.google.com/store/apps/details?id=com.trendingaiprompt.app", "https://paraspur.com/mehndi/design/"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to use an AI photo prompt",
+    "description": "Turn your own photo into a new picture with a free prompt and ChatGPT or Gemini.",
+    "totalTime": "PT2M",
+    "estimatedCost": { "@type": "MonetaryAmount", "currency": "INR", "value": "0" },
+    "tool": [{ "@type": "HowToTool", "name": "ChatGPT or Gemini app" }, { "@type": "HowToTool", "name": "A clear, front-facing photo" }],
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Copy a prompt", "text": "Tap Copy on any prompt at paraspur.com/aiprompt. Each prompt shows which AI app it works best with.", "url": "https://paraspur.com/aiprompt/#how-to" },
+      { "@type": "HowToStep", "position": 2, "name": "Add your photo", "text": "Open ChatGPT or Gemini, attach a clear, front-facing photo with good light, and paste the prompt.", "url": "https://paraspur.com/aiprompt/#how-to" },
+      { "@type": "HowToStep", "position": 3, "name": "Adjust and save", "text": "Ask for small changes such as 'keep my face the same' or 'warmer light', then download the picture.", "url": "https://paraspur.com/aiprompt/#how-to" }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -74,35 +108,42 @@
 <body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
   <div id="header-container"></div>
 
-  <main class="py-10 md:py-14">
-    <div class="container mx-auto px-4 max-w-6xl">
-      <!-- Hero -->
-      <section class="rounded-3xl bg-gradient-to-br from-[#2B1A6B] via-[#3A0CA3] to-[#7209B7] text-white p-8 md:p-12 mb-8">
-        <span class="inline-block px-4 py-1.5 bg-white/15 text-indigo-100 text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · Copy in one tap</span>
-        <h1 class="text-4xl md:text-6xl font-display font-black mb-2">AI Photo Prompts</h1>
-        <p class="text-2xl md:text-3xl font-display font-black text-indigo-200 mb-4" lang="hi">एआई फोटो प्रॉम्प्ट – कॉपी करें, फोटो बनाएं</p>
-        <p class="text-lg text-indigo-100 max-w-2xl">Ready-made prompts for ChatGPT, Gemini and Midjourney. Copy a prompt, upload your own photo in the AI app, and get a royal portrait, anime picture, festival photo and more.</p>
-        <p class="text-base text-indigo-100/80 max-w-2xl mt-2" lang="hi">प्रॉम्प्ट कॉपी करें, ChatGPT या Gemini में अपनी फोटो लगाएं और प्रॉम्प्ट पेस्ट करें।</p>
+  <main class="pb-10 md:py-10" style="--accent:#5B3DF5;--accent-soft:#ECE8FF">
+    <div class="container mx-auto md:px-4 max-w-6xl">
+      <!-- Header: like the Trending AI Prompt app on phones, a banner from md up -->
+      <section class="bg-white border-b border-[#E7E8EC] px-4 pt-4 pb-3 md:border-0 md:rounded-3xl md:bg-gradient-to-br md:from-[#2B1A6B] md:via-[#3A0CA3] md:to-[#7209B7] md:text-white md:p-12 md:mb-8">
+        <span class="hidden md:inline-block px-4 py-1.5 bg-white/15 text-indigo-100 text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · Copy in one tap · Updated daily</span>
+        <h1 id="page-title" class="text-[22px] leading-tight tracking-tight font-extrabold text-[#14151A] md:text-6xl md:font-display md:font-black md:text-white md:mb-2">AI Photo Prompts <span class="block text-[15px] font-bold text-[#5B3DF5] md:text-3xl md:font-display md:font-black md:text-indigo-200 md:mt-2" lang="hi">एआई फोटो प्रॉम्प्ट – कॉपी करें, फोटो बनाएं</span></h1>
+        <p id="quick-answer" class="text-[13px] leading-snug text-[#5F6370] mt-1.5 md:text-lg md:leading-relaxed md:text-indigo-100 md:max-w-2xl md:mt-4">Free, ready-made prompts for <strong>ChatGPT</strong>, <strong>Gemini</strong> and Midjourney. Copy a prompt, upload your own photo in the AI app and paste it to get a couple, wedding, festival, royal or anime picture.</p>
+        <p class="hidden md:block text-base text-indigo-100/80 max-w-2xl mt-2" lang="hi">प्रॉम्प्ट कॉपी करें, ChatGPT या Gemini में अपनी फोटो लगाएं और प्रॉम्प्ट पेस्ट करें।</p>
+        <form id="search-form" class="relative mt-3 md:mt-8 md:max-w-xl" role="search">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#5F6370]" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search couple, wedding, anime…" autocomplete="off" enterkeyhint="search"
+            class="w-full h-[42px] pl-9 pr-4 bg-[#EEF0F4] md:bg-white rounded-xl text-[15px] text-[#14151A] placeholder:text-[#5F6370] focus:outline-none focus:ring-2 focus:ring-[#5B3DF5]/30" aria-label="Search prompts">
+        </form>
       </section>
 
-      <!-- Search + categories -->
-      <section aria-label="Prompts">
-        <form id="search-form" class="flex gap-2 mb-4" role="search">
-          <input id="search-input" type="search" placeholder="Search e.g. portrait, anime, diwali" autocomplete="off"
-            class="flex-1 h-12 px-4 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#3A0CA3]/20" aria-label="Search prompts">
-          <button class="h-12 px-6 bg-[#3A0CA3] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#2B1A6B] transition">Search</button>
-        </form>
-        <div id="category-chips" class="flex gap-2 overflow-x-auto pb-2 mb-6" aria-label="Categories"></div>
-
-        <div id="item-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
-        <p id="item-status" class="text-center text-sm text-slate-500 py-10 hidden"></p>
-        <div class="text-center mt-8">
-          <button id="load-more" class="hidden px-6 py-3 bg-white border border-slate-200 text-sm font-bold rounded-xl hover:border-[#3A0CA3] transition">Load more prompts</button>
+      <!-- Category rail + grid -->
+      <section aria-label="Prompts" class="flex items-start md:gap-6 scroll-mt-[72px]">
+        <nav id="category-chips" aria-label="Categories" class="rail sticky top-[72px] self-start shrink-0 w-[84px] md:w-[104px] h-[calc(100dvh-72px-64px)] md:h-auto md:max-h-[calc(100dvh-96px)] overflow-y-auto bg-[#F4F5F7] border-r border-[#E7E8EC] md:rounded-2xl md:border">
+          <button type="button" data-category="" aria-pressed="true" class="relative w-full min-h-[92px] flex flex-col items-center justify-center gap-1.5 px-1 py-2 bg-white"><span class="w-[52px] h-[52px] rounded-xl flex items-center justify-center border-[1.5px] border-[var(--accent)] bg-[var(--accent-soft)] text-[26px]" aria-hidden="true">✨</span><span class="text-[11.5px] font-bold text-[#14151A]">All</span></button>
+        </nav>
+        <div class="flex-1 min-w-0 p-3 md:p-0">
+          <div class="flex items-baseline justify-between gap-2 mb-3">
+            <h2 id="grid-heading" class="text-[17px] font-extrabold text-[#14151A] truncate">Trending prompts</h2>
+            <span id="grid-count" class="shrink-0 text-xs text-[#5F6370]"></span>
+          </div>
+          <div id="item-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4" aria-live="polite"></div>
+          <p id="item-status" class="text-center text-sm text-slate-500 py-10 hidden"></p>
+          <div class="text-center mt-6">
+            <button id="load-more" class="hidden w-full md:w-auto px-6 h-11 bg-white border border-[#E7E8EC] text-sm font-bold rounded-xl hover:border-[#5B3DF5] transition">Load more prompts</button>
+          </div>
         </div>
       </section>
 
+      <div class="px-4 md:px-0">
       <!-- How to use -->
-      <section class="mt-16">
+      <section id="how-to" class="mt-12 md:mt-16">
         <h2 class="text-2xl md:text-3xl font-display font-black text-slate-900">How to use these prompts</h2>
         <p class="text-slate-500 font-semibold mb-6" lang="hi">इन प्रॉम्प्ट का इस्तेमाल कैसे करें – 3 आसान स्टेप</p>
         <div class="grid md:grid-cols-3 gap-5">
@@ -158,25 +199,29 @@
       </div>
 
       <p class="text-center text-sm text-slate-500 mt-10">Getting ready for a wedding or festival? See our <a href="/mehndi/design/" class="text-[#3A0CA3] font-semibold underline">mehndi design gallery</a> <span lang="hi">(मेहंदी डिज़ाइन)</span>.</p>
+      </div>
     </div>
   </main>
 
-  <!-- One prompt -->
-  <dialog id="item-dialog" class="m-auto rounded-3xl p-0 w-[min(94vw,760px)] backdrop:bg-black/70">
+  <!-- One prompt: bottom sheet on phones (like the app's prompt screen) -->
+  <dialog id="item-dialog" class="sheet p-0 bg-white backdrop:bg-black/60" style="--accent:#5B3DF5;--accent-soft:#ECE8FF" aria-labelledby="dialog-title">
     <div class="relative">
       <button id="dialog-close" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-700 text-2xl font-bold leading-none shadow" aria-label="Close">×</button>
-      <img id="dialog-image" alt="" class="w-full max-h-[50vh] object-contain bg-slate-100">
-      <div class="p-6">
-        <p id="dialog-category" class="text-xs font-bold uppercase tracking-wider text-[#7209B7]"></p>
-        <h2 id="dialog-title" class="text-2xl font-display font-black text-slate-900 mt-1"></h2>
-        <p id="dialog-description" class="text-sm text-slate-600 mt-2"></p>
-        <p id="dialog-prompt" class="mt-4 p-4 bg-indigo-50 text-slate-800 text-sm rounded-xl whitespace-pre-wrap select-all"></p>
-        <div class="flex flex-wrap gap-3 mt-5">
-          <button id="dialog-copy" class="px-5 py-3 bg-[#3A0CA3] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#2B1A6B] transition">Copy prompt</button>
-          <a id="dialog-tool" href="#" target="_blank" rel="noopener" class="hidden px-5 py-3 border border-slate-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#3A0CA3] transition"></a>
-          <button id="dialog-share" class="px-5 py-3 border border-slate-200 text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#3A0CA3] transition">Share</button>
-        </div>
+      <div class="md:hidden absolute top-2 left-1/2 -translate-x-1/2 z-10 w-10 h-1.5 rounded-full bg-white/80" aria-hidden="true"></div>
+      <img id="dialog-image" alt="" class="w-full max-h-[48dvh] object-contain bg-[#EEF0F4]">
+      <div class="p-4 md:p-6">
+        <h2 id="dialog-title" class="text-[22px] font-extrabold tracking-tight text-[#14151A]"></h2>
+        <p id="dialog-category" class="mt-2 inline-block px-2.5 py-1 rounded-full bg-[#ECE8FF] text-[#5B3DF5] text-[12.5px] font-semibold"></p>
+        <p id="dialog-description" class="text-sm text-[#5F6370] mt-2"></p>
+        <p class="text-[11.5px] font-bold tracking-wider text-[#5F6370] mt-4 mb-1.5">PROMPT</p>
+        <p id="dialog-prompt" class="p-4 bg-[#EEF0F4] border border-[#E7E8EC] text-[15px] leading-[22px] text-[#14151A] rounded-xl whitespace-pre-wrap select-all"></p>
+        <a id="dialog-tool" href="#" target="_blank" rel="noopener" class="hidden mt-3 text-sm font-bold text-[#5B3DF5] underline underline-offset-4"></a>
+        <p class="text-[12.5px] leading-[18px] text-[#5F6370] mt-3">Tip: paste this into the AI app with your photo, then ask for small changes like colours or style to make it your own.</p>
         <p id="dialog-note" class="text-xs text-green-700 mt-3 hidden"></p>
+      </div>
+      <div class="sticky bottom-0 flex gap-3 px-4 py-3 md:px-6 bg-white border-t border-[#E7E8EC]">
+        <button id="dialog-share" class="h-[52px] px-6 rounded-xl border border-[#E7E8EC] bg-white text-[15px] font-bold text-[#14151A]">Share</button>
+        <button id="dialog-copy" class="flex-1 h-[52px] rounded-xl bg-[#5B3DF5] text-white text-base font-bold active:opacity-75">Copy prompt</button>
       </div>
     </div>
   </dialog>

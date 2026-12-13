@@ -14,10 +14,12 @@ function fillDialog(d) {
   $('dialog-title').textContent = d.title;
   $('dialog-category').textContent = d.category?.name || '';
   $('dialog-description').textContent = d.description || '';
-  $('dialog-tags').innerHTML = d.tags
-    .map((t) => `<span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">#${esc(t)}</span>`)
+  $('dialog-tags').innerHTML = (d.tags || [])
+    .map((t) => `<span class="text-[13px] font-medium text-[#5F6370]">#${esc(t)}</span>`)
     .join('');
   $('dialog-full').href = safeUrl(d.image_url) || '#';
+  const url = location.origin + itemPath(MEHNDI_BASE, d, 'mehndi-design');
+  $('dialog-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${d.title} – mehndi design: ${url}`)}`;
   $('dialog-note').classList.add('hidden');
 }
 
@@ -36,7 +38,8 @@ startGallery({
   listKey: 'designs',
   oneKey: 'design',
   countKey: 'designs_count',
-  chipColors: { active: 'bg-[#651F2B] text-white border-[#651F2B]' },
+  allLabel: 'All designs',
+  noun: ['design', 'designs'],
   card,
   fillDialog,
   emptyText: 'New designs are being added. Please check back soon.',

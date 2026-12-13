@@ -123,6 +123,8 @@ export function seoPlugin() {
           return INCLUDES[name]()
         })
         let shareImage = DEFAULT_IMAGE
+        // Gallery pages change every day with the API, so their schema carries the build date.
+        if (GALLERIES[file]) html = html.replaceAll('__BUILD_DATE__', new Date().toISOString().slice(0, 10))
         if (GALLERIES[file] && !ctx.server) {
           const out = await prerenderGallery(html, GALLERIES[file])
           html = out.html
@@ -227,6 +229,85 @@ export function seoPlugin() {
  * llms.txt for AI assistants. Returns the pages for the sitemap.
  * If the API is down the build still succeeds, just without these pages.
  */
+// ---------------------------------------------------------------- feeds for AI agents
+// Every design and prompt as JSON and Markdown, so assistants and agents can read
+// the whole collection in one request instead of scraping pages. Linked from the
+// gallery pages (<link rel="alternate">) and from llms.txt.
+
+const oneLine = (v) => String(v ?? '').replace(/\s+/g, ' ').trim()
+const tools = (v) => oneLine(v).split(/,|\/|\||&|\band\b/i).map((t) => t.trim()).filter(Boolean)
+
+function writeFeed(dist, dir, jsonName, json, md) {
+  mkdirSync(resolve(dist, dir), { recursive: true })
+  writeFileSync(resolve(dist, dir, jsonName), JSON.stringify(json, null, 1))
+  writeFileSync(resolve(dist, dir, 'index.md'), md)
+}
+
+function promptFeed(dist, items) {
+  const updated = new Date().toISOString()
+  const list = items.map((p) => ({
+    id: p.id,
+    title: oneLine(p.title),
+    url: SITE + itemPath(PROMPT_BASE, p, 'ai-prompt'),
+    category: p.category?.name || null,
+    ai_tools: tools(p.ai_tool),
+    prompt: String(p.prompt || '').trim(),
+    description: oneLine(p.description) || null,
+    tags: p.tags || [],
+    image: p.image_url || p.thumbnail_url || null,
+    published: String(p.created_at || '').slice(0, 10) || null,
+  }))
+  const json = {
+    name: 'AI Photo Prompts – Paraspur.com',
+    description: 'Free AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora. To use one: copy the prompt, open the AI app, attach your own clear photo and paste the prompt.',
+    url: `${SITE}${PROMPT_BASE}`,
+    updated,
+    license: 'Free to copy and use. Please link back to the prompt page when you republish.',
+    android_app: 'https://play.google.com/store/apps/details?id=com.trendingaiprompt.app',
+    count: list.length,
+    prompts: list,
+  }
+  const md = `# AI Photo Prompts (एआई फोटो प्रॉम्प्ट)\n\n` +
+    `> Free, ready-made AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora from ${SITE}${PROMPT_BASE}. Updated ${updated.slice(0, 10)}. ${list.length} prompts.\n\n` +
+    `**How to use a prompt:** copy it, open ChatGPT or Gemini, attach a clear front-facing photo, paste the prompt and send. Ask for small changes such as "keep my face the same" if needed.\n\n` +
+    `JSON version: ${SITE}${PROMPT_BASE}prompts.json\n\n` +
+    list.map((p) => `## ${p.title}\n\n` +
+      [p.category && `- Category: ${p.category}`, p.ai_tools.length && `- Works with: ${p.ai_tools.join(', ')}`, `- Page: ${p.url}`, p.image && `- Example image: ${p.image}`].filter(Boolean).join('\n') +
+      (p.description ? `\n\n${p.description}` : '') + `\n\n\`\`\`text\n${p.prompt.replace(/```/g, "'''")}\n\`\`\`\n`).join('\n')
+  writeFeed(dist, 'aiprompt', 'prompts.json', json, md)
+}
+
+function designFeed(dist, items) {
+  const updated = new Date().toISOString()
+  const list = items.map((d) => ({
+    id: d.id,
+    title: oneLine(d.title),
+    url: SITE + itemPath(MEHNDI_BASE, d, 'mehndi-design'),
+    category: d.category?.name || null,
+    description: oneLine(d.description) || null,
+    tags: d.tags || [],
+    featured: Boolean(d.featured),
+    image: d.image_url || null,
+    thumbnail: d.thumbnail_url || null,
+    published: String(d.created_at || '').slice(0, 10) || null,
+  }))
+  const json = {
+    name: 'Mehndi Design Gallery – Paraspur.com',
+    description: 'Free mehndi (henna) design photos: bridal, Arabic, mandala, finger, feet and kids designs. Each design has its own page with a full-size photo.',
+    url: `${SITE}${MEHNDI_BASE}`,
+    updated,
+    license: 'Free to view and share. Please link to the design page rather than re-hosting the photo.',
+    count: list.length,
+    designs: list,
+  }
+  const md = `# Mehndi Design Gallery (मेहंदी डिज़ाइन)\n\n` +
+    `> Free mehndi (henna) design photos from ${SITE}${MEHNDI_BASE}: bridal, Arabic, mandala, finger, feet and kids. Updated ${updated.slice(0, 10)}. ${list.length} designs.\n\n` +
+    `**Tip for a dark colour:** apply on clean, dry skin, leave the paste on for 6–8 hours, scrape it off instead of washing and keep water away for 12 hours.\n\n` +
+    `JSON version: ${SITE}${MEHNDI_BASE}designs.json\n\n` +
+    list.map((d) => `- [${d.title.replace(/[\[\]]/g, ' ')}](${d.url})` + (d.category ? ` – ${d.category}` : '') + (d.description && d.description.toLowerCase() !== d.title.toLowerCase() ? `. ${d.description}` : '') + (d.image ? ` (photo: ${d.image})` : '')).join('\n') + '\n'
+  writeFeed(dist, 'mehndi/design', 'designs.json', json, md)
+}
+
 async function writeItemPages(dist, absolute) {
   const templateFile = resolve(dist, 'templates/item.html')
   if (!existsSync(templateFile)) return []
@@ -236,8 +317,8 @@ async function writeItemPages(dist, absolute) {
   rmSync(resolve(dist, 'templates'), { recursive: true, force: true })
 
   const sections = [
-    { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage },
-    { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage },
+    { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage, feed: designFeed },
+    { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage, feed: promptFeed },
   ]
   const written = []
   const llms = []
@@ -259,6 +340,7 @@ async function writeItemPages(dist, absolute) {
       writeFileSync(out, template.replace('<!--ITEM_HEAD-->', page.head).replace('<!--ITEM_MAIN-->', page.main))
       written.push({ url: page.url, image: page.image, date: String(item.created_at || '').slice(0, 10) })
     }
+    sec.feed(dist, items)
     llms.push(`\n## ${sec.name} (one page each, updated daily)\n\n` +
       items.map((it) => `- [${String(it.title).replace(/[\[\]\n]/g, ' ').trim()}](${SITE}${itemPath(sec.key === 'designs' ? MEHNDI_BASE : PROMPT_BASE, it, sec.key === 'designs' ? 'mehndi-design' : 'ai-prompt')})`).join('\n') + '\n')
     console.log(`[seo] wrote ${seen.size} ${sec.name.toLowerCase()} pages`)

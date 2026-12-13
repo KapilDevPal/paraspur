@@ -2,7 +2,8 @@
  * Shared list page for /mehndi/design/ and /aiprompt/: category chips, search,
  * "Load more", and a popup for one item that has its own link (?id=...).
  */
-import { apiGet, chip, debounce, esc } from './content-api.js';
+import { apiGet, debounce, esc } from './content-api.js';
+import { railItem } from './content-cards.js';
 
 const PER_PAGE = 24;
 
@@ -13,7 +14,8 @@ const PER_PAGE = 24;
  * @param {string} cfg.listKey       "designs" | "prompts"
  * @param {string} cfg.oneKey        "design" | "prompt"
  * @param {string} cfg.countKey      "designs_count" | "prompts_count"
- * @param {object} cfg.chipColors    { active: "tailwind classes" }
+ * @param {string} cfg.allLabel      heading for the "All" category, e.g. "All prompts"
+ * @param {[string, string]} cfg.noun  e.g. ["prompt", "prompts"], for the count
  * @param {(item) => string} cfg.card        HTML for one grid card (must contain data-open="<id>")
  * @param {(item) => void} cfg.fillDialog    Fill the popup for one item
  * @param {string} cfg.emptyText
@@ -45,16 +47,38 @@ export function startGallery(cfg) {
 
   function renderChips() {
     const all = [{ slug: '', name: 'All' }, ...state.categories];
-    $('category-chips').innerHTML = all
-      .map((c) => chip(c.name, state.category === c.slug, `data-category="${esc(c.slug)}"`, cfg.chipColors))
-      .join('');
+    $('category-chips').innerHTML = all.map((c) => railItem(c, state.category === c.slug)).join('');
+  }
+
+  // "Bridal · 24+ designs" above the grid, like the app.
+  function renderHeading() {
+    const heading = $('grid-heading');
+    if (heading) {
+      heading.textContent = state.query
+        ? `Results for “${state.query}”`
+        : state.categories.find((c) => c.slug === state.category)?.name || cfg.allLabel || 'All';
+    }
+    const count = $('grid-count');
+    if (count && cfg.noun) {
+      const n = state.items.size;
+      count.textContent = n ? `${n}${state.hasMore ? '+' : ''} ${n === 1 && !state.hasMore ? cfg.noun[0] : cfg.noun[1]}` : '';
+    }
+  }
+
+  // After picking a category low down the page, bring the top of the grid back into view.
+  function scrollToGrid() {
+    const top = grid.getBoundingClientRect().top;
+    if (top < 0) grid.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   $('category-chips').addEventListener('click', (event) => {
     const button = event.target.closest('[data-category]');
     if (!button || state.category === button.dataset.category) return;
     state.category = button.dataset.category;
+    state.query = '';
+    $('search-input').value = '';
     renderChips();
+    scrollToGrid();
     load(true);
   });
 
@@ -104,6 +128,7 @@ export function startGallery(cfg) {
       state.page = data.page;
       state.hasMore = data.has_more;
       more.classList.toggle('hidden', !state.hasMore);
+      renderHeading();
       if (reset && items.length === 0) {
         showStatus(state.query || state.category
           ? `Nothing found${state.query ? ` for “${esc(state.query)}”` : ''}. Try another word or category.`

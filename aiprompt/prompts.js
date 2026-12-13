@@ -26,9 +26,13 @@ function card(p) {
 
 async function copyPrompt(prompt, button) {
   const ok = await copyText(prompt.prompt);
-  const label = button.textContent;
-  button.textContent = ok ? 'Copied ✓' : 'Copy failed';
-  setTimeout(() => { button.textContent = label; }, 1800);
+  const label = button.dataset.label || (button.dataset.label = button.textContent);
+  // Same feedback as the app: the button turns green with a tick.
+  const done = ['!bg-[#E3F5EC]', '!text-[#13865A]', '!border-[#13865A]'];
+  button.textContent = ok ? '✓ Copied' : 'Copy failed';
+  if (ok) button.classList.add(...done);
+  if (ok) window.gtag?.('event', 'copy_prompt', { item: prompt.id });
+  setTimeout(() => { button.textContent = label; button.classList.remove(...done); }, 1800);
 }
 
 $('item-grid').addEventListener('click', (event) => {
@@ -71,7 +75,8 @@ startGallery({
   listKey: 'prompts',
   oneKey: 'prompt',
   countKey: 'prompts_count',
-  chipColors: { active: 'bg-[#3A0CA3] text-white border-[#3A0CA3]' },
+  allLabel: 'Trending prompts',
+  noun: ['prompt', 'prompts'],
   card,
   fillDialog,
   emptyText: 'New prompts are being added. Please check back soon.',

@@ -102,11 +102,17 @@ It covers schools, hospitals, colleges, temples, businesses, markets, politician
 ### Mehndi Design Gallery (मेहंदी डिज़ाइन)
 - Mehndi Design Gallery – bridal, Arabic, mandala, finger, feet and kids designs, searchable by category, updated daily: https://paraspur.com/mehndi/design/
 - Mehndi designs and step-by-step tutorials: https://paraspur.com/mehndi/
-- A single design can be linked as https://paraspur.com/mehndi/design/?id=<design-id>
+- Every design has its own page: https://paraspur.com/mehndi/design/<title-slug>-<id8>/ (full list at the end of this file)
+- All designs as JSON (title, page URL, category, tags, photo): https://paraspur.com/mehndi/design/designs.json
+- All designs as Markdown: https://paraspur.com/mehndi/design/index.md
+- Tip for a dark mehndi colour: apply on clean, dry skin, leave the paste on 6–8 hours, scrape it off instead of washing, and keep water away for 12 hours.
 
 ### AI Photo Prompts (एआई फोटो प्रॉम्प्ट)
 - Free AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora – copy in one tap, updated daily: https://paraspur.com/aiprompt/
-- A single prompt can be linked as https://paraspur.com/aiprompt/?id=<prompt-id>
+- Every prompt has its own page with the full prompt text: https://paraspur.com/aiprompt/<title-slug>-<id8>/ (full list at the end of this file)
+- All prompts as JSON, including the full prompt text and which AI apps they work with: https://paraspur.com/aiprompt/prompts.json
+- All prompts as Markdown: https://paraspur.com/aiprompt/index.md
+- How to use a prompt: copy it, open ChatGPT or Gemini, attach a clear front-facing photo, paste the prompt and send.
 
 ### Villages Directory (91 Villages)
 - Villages Index: https://paraspur.com/villages/index.html

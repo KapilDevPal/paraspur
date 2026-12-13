@@ -49,7 +49,7 @@ function related(item, all) {
   return [...same, ...others.filter((x) => !same.includes(x))].slice(0, 8)
 }
 
-function headTags({ title, description, url, image, imageAlt, schema }) {
+function headTags({ title, description, url, image, imageAlt, schema, feed }) {
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
@@ -69,9 +69,12 @@ function headTags({ title, description, url, image, imageAlt, schema }) {
     `<meta name="twitter:description" content="${esc(description)}">`,
     image && `<meta name="twitter:image" content="${esc(image)}">`,
     image && `<link rel="preload" as="image" href="${esc(image)}" fetchpriority="high">`,
+    feed && `<link rel="alternate" type="application/json" href="${feed[0]}" title="${esc(feed[1])}">`,
     ...schema.map(ld),
   ].filter(Boolean).join('\n  ')
 }
+
+const PUBLISHER = { '@type': 'Organization', name: 'Paraspur.com', url: `${SITE}/`, logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } }
 
 const crumbsLd = (items) => ({
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -84,7 +87,9 @@ const crumbsNav = (items) => `
     </nav>`
 
 const whatsapp = (text, url) => `https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`
-const btn = 'inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-wider rounded-xl transition'
+const btn = 'inline-flex items-center justify-center gap-2 px-4 min-h-12 text-xs font-bold uppercase tracking-wider rounded-xl transition'
+// The main action, big like the app's "Copy prompt" button.
+const btnLg = 'inline-flex items-center justify-center gap-2 px-6 h-[52px] text-base font-bold rounded-xl transition active:opacity-75'
 
 // ---------------------------------------------------------------- mehndi
 
@@ -106,14 +111,16 @@ export function designPage(d, all) {
       contentUrl: image, thumbnailUrl: safeUrl(d.thumbnail_url) || image, url,
       uploadDate: day(d.created_at), keywords: [cat, ...(d.tags || []), 'mehndi design', 'मेहंदी डिज़ाइन'].join(', '),
       inLanguage: 'en-IN', isPartOf: { '@type': 'CollectionPage', name: 'Mehndi Design Gallery', url: `${SITE}${MEHNDI_BASE}` },
+      creditText: 'Paraspur.com', copyrightNotice: 'Paraspur.com', publisher: PUBLISHER, isAccessibleForFree: true,
+      mainEntityOfPage: url, representativeOfPage: true,
     },
     crumbsLd(trail),
   ]
 
   const main = `
-  <div class="container mx-auto px-4 max-w-6xl">${crumbsNav(trail)}
-    <article class="grid md:grid-cols-2 gap-8 items-start">
-      <figure class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+  <div class="container mx-auto px-4 max-w-6xl" style="--accent:#651F2B;--accent-soft:#F7E9EB">${crumbsNav(trail)}
+    <article class="grid md:grid-cols-2 gap-5 md:gap-8 items-start">
+      <figure class="-mx-4 md:mx-0 bg-white md:rounded-3xl md:border border-slate-200 overflow-hidden">
         ${image ? `<img src="${esc(image)}" alt="${esc(d.title)} – ${esc(cat)} mehndi design" fetchpriority="high" class="w-full h-auto max-h-[80vh] object-contain bg-slate-100">` : ''}
       </figure>
       <div>
@@ -122,10 +129,10 @@ export function designPage(d, all) {
         <p class="text-lg text-[#651F2B] font-semibold mt-2" lang="hi">मेहंदी डिज़ाइन – बड़ी फोटो देखें और शेयर करें</p>
         ${extra ? `<p class="text-slate-600 mt-4">${esc(extra)}</p>` : ''}
         ${d.tags?.length ? `<div class="flex flex-wrap gap-2 mt-4">${d.tags.map((t) => `<span class="px-3 py-1 bg-slate-100 text-slate-600 text-xs font-semibold rounded-full">#${esc(t)}</span>`).join('')}</div>` : ''}
-        <div class="flex flex-wrap gap-3 mt-6">
-          <a href="${whatsapp(`${clean(d.title)} – mehndi design:`, url)}" target="_blank" rel="noopener" class="${btn} bg-[#25D366] text-white hover:bg-[#1da851]">Share on WhatsApp</a>
+        <div class="grid grid-cols-2 md:flex md:flex-wrap gap-3 mt-6">
+          <a href="${whatsapp(`${clean(d.title)} – mehndi design:`, url)}" target="_blank" rel="noopener" class="${btnLg} col-span-2 bg-[#25D366] text-white hover:bg-[#1da851]">Send on WhatsApp</a>
           <button type="button" data-share class="${btn} bg-[#651F2B] text-white hover:bg-[#4A1620]">Share / copy link</button>
-          ${image ? `<a href="${esc(image)}" target="_blank" rel="noopener" class="${btn} border border-slate-200 hover:border-[#651F2B]">Open full image</a>` : ''}
+          ${image ? `<a href="${esc(image)}" target="_blank" rel="noopener" class="${btn} bg-white border border-slate-200 hover:border-[#651F2B]">Full image</a>` : ''}
         </div>
         <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 text-sm text-slate-600 space-y-2">
           <h2 class="text-base font-bold text-slate-900">Using this design</h2>
@@ -141,7 +148,7 @@ export function designPage(d, all) {
         <h2 id="more-title" class="text-2xl font-display font-black text-slate-900">More ${esc(cat.toLowerCase())} designs</h2>
         <a href="${MEHNDI_BASE}" class="shrink-0 text-sm font-bold text-[#651F2B] hover:underline">All designs →</a>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">${more.map((x) => mehndiCard(x)).join('')}</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">${more.map((x) => mehndiCard(x)).join('')}</div>
     </section>` : ''}
     <a href="/aiprompt/" class="mt-12 flex items-center gap-4 bg-white rounded-2xl border border-slate-200 p-5 hover:border-[#3A0CA3] transition">
       <span class="w-12 h-12 shrink-0 rounded-xl bg-[#3A0CA3]/10 flex items-center justify-center text-2xl" aria-hidden="true">✨</span>
@@ -149,7 +156,7 @@ export function designPage(d, all) {
     </a>
   </div>`
 
-  return { path: itemPath(MEHNDI_BASE, d, 'mehndi-design'), url, image, head: headTags({ title, description, url, image, imageAlt: `${d.title} mehndi design`, schema }), main }
+  return { path: itemPath(MEHNDI_BASE, d, 'mehndi-design'), url, image, head: headTags({ title, description, url, image, imageAlt: `${d.title} mehndi design`, schema, feed: [`${SITE}${MEHNDI_BASE}designs.json`, 'All mehndi designs (JSON)'] }), main }
 }
 
 // ---------------------------------------------------------------- AI prompts
@@ -173,14 +180,29 @@ export function promptPage(p, all) {
       image: image || undefined, datePublished: day(p.created_at), inLanguage: 'en',
       genre: cat, keywords: [...(p.tags || []), 'AI photo prompt', toolNames].join(', '),
       isPartOf: { '@type': 'CollectionPage', name: 'Trending AI Photo Prompts', url: `${SITE}${PROMPT_BASE}` },
+      publisher: PUBLISHER, isAccessibleForFree: true, mainEntityOfPage: url,
+      speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#prompt-text'] },
+    },
+    {
+      // Step by step, with the prompt itself, so assistants can walk a user through it.
+      '@context': 'https://schema.org', '@type': 'HowTo',
+      name: `How to make the “${clean(p.title)}” AI photo`,
+      totalTime: 'PT2M', estimatedCost: { '@type': 'MonetaryAmount', currency: 'INR', value: '0' },
+      image: image || undefined,
+      tool: [{ '@type': 'HowToTool', name: tools.map((t) => t[0]).join(' or ') || toolNames }, { '@type': 'HowToTool', name: 'A clear, front-facing photo' }],
+      step: [
+        { '@type': 'HowToStep', position: 1, name: 'Copy the prompt', text: p.prompt, url: `${url}#prompt-text` },
+        { '@type': 'HowToStep', position: 2, name: `Open ${tools[0]?.[0] || 'ChatGPT or Gemini'} and add your photo`, text: 'Attach a clear, front-facing photo with good light and paste the prompt.' },
+        { '@type': 'HowToStep', position: 3, name: 'Adjust and save', text: 'Ask for small changes such as "keep my face the same" or "warmer light", then download the picture.' },
+      ],
     },
     crumbsLd(trail),
   ]
 
   const main = `
-  <div class="container mx-auto px-4 max-w-6xl">${crumbsNav(trail)}
-    <article class="grid md:grid-cols-2 gap-8 items-start">
-      <figure class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+  <div class="container mx-auto px-4 max-w-6xl" style="--accent:#5B3DF5;--accent-soft:#ECE8FF">${crumbsNav(trail)}
+    <article class="grid md:grid-cols-2 gap-5 md:gap-8 items-start">
+      <figure class="-mx-4 md:mx-0 bg-white md:rounded-3xl md:border border-slate-200 overflow-hidden">
         ${image ? `<img src="${esc(image)}" alt="${esc(p.title)} – AI photo example" fetchpriority="high" class="w-full h-auto max-h-[70vh] object-contain bg-slate-100">` : ''}
       </figure>
       <div>
@@ -188,12 +210,12 @@ export function promptPage(p, all) {
         <h1 class="text-3xl md:text-4xl font-display font-black text-slate-900 mt-1">${esc(p.title)}</h1>
         ${desc ? `<p class="text-slate-600 mt-3">${esc(desc)}</p>` : ''}
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mt-6 mb-2">The prompt</h2>
-        <p id="prompt-text" class="p-4 bg-indigo-50 text-slate-800 text-sm rounded-xl whitespace-pre-wrap select-all">${esc(p.prompt)}</p>
-        <div class="flex flex-wrap gap-3 mt-4">
-          <button type="button" data-copy="#prompt-text" class="${btn} bg-[#3A0CA3] text-white hover:bg-[#2B1A6B]">Copy prompt</button>
-          ${tools.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener" class="${btn} border border-slate-200 hover:border-[#3A0CA3]">Open ${name}</a>`).join('\n          ')}
+        <p id="prompt-text" class="p-4 bg-[#EEF0F4] border border-[#E7E8EC] text-[#14151A] text-[15px] leading-[22px] rounded-xl whitespace-pre-wrap select-all">${esc(p.prompt)}</p>
+        <div class="grid grid-cols-2 md:flex md:flex-wrap gap-3 mt-4">
+          <button type="button" data-copy="#prompt-text" class="${btnLg} col-span-2 bg-[#5B3DF5] text-white hover:bg-[#4A2FD9]">Copy prompt</button>
+          ${tools.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener" class="${btn} bg-white border border-slate-200 hover:border-[#5B3DF5]">Open ${name}</a>`).join('\n          ')}
           <a href="${whatsapp(`${clean(p.title)} – AI photo prompt:`, url)}" target="_blank" rel="noopener" class="${btn} bg-[#25D366] text-white hover:bg-[#1da851]">WhatsApp</a>
-          <button type="button" data-share class="${btn} border border-slate-200 hover:border-[#3A0CA3]">Share</button>
+          <button type="button" data-share class="${btn} ${tools.length % 2 ? '' : 'col-span-2 '}bg-white border border-slate-200 hover:border-[#5B3DF5]">Share</button>
         </div>
         <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 text-sm text-slate-600">
           <h2 class="text-base font-bold text-slate-900 mb-2">How to use it</h2>
@@ -213,10 +235,10 @@ export function promptPage(p, all) {
         <h2 id="more-title" class="text-2xl font-display font-black text-slate-900">More AI photo prompts</h2>
         <a href="${PROMPT_BASE}" class="shrink-0 text-sm font-bold text-[#3A0CA3] hover:underline">All prompts →</a>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${more.map((x) => promptCard(x).replace(/<button type="button" data-no-open data-copy[\s\S]*?<\/button>\s*<button[^>]*>View<\/button>/, `<a href="${esc(itemPath(PROMPT_BASE, x, 'ai-prompt'))}" class="flex-1 h-10 inline-flex items-center justify-center bg-[#3A0CA3] text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-[#2B1A6B] transition">View prompt</a>`)).join('')}</div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">${more.map((x) => promptCard(x, false, { link: true })).join('')}</div>
     </section>` : ''}
     <div class="mt-12">${INCLUDES['app-trending-ai-prompts']()}</div>
   </div>`
 
-  return { path: itemPath(PROMPT_BASE, p, 'ai-prompt'), url, image, head: headTags({ title, description, url, image, imageAlt: `${p.title} AI photo example`, schema }), main }
+  return { path: itemPath(PROMPT_BASE, p, 'ai-prompt'), url, image, head: headTags({ title, description, url, image, imageAlt: `${p.title} AI photo example`, schema, feed: [`${SITE}${PROMPT_BASE}prompts.json`, 'All AI photo prompts (JSON)'] }), main }
 }

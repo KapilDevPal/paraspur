@@ -110,48 +110,48 @@ export function appsJsonLd(apps = APPS) {
   });
 }
 
-/** Home page: the full "Official Mobile Apps" section. */
+/** Home page: the full "Official Mobile Apps" section. Compact cards on phones, full cards from md up. */
 export function AppsShowcase() {
   const cards = APPS.map((a) => {
     const c = ACCENTS[a.accent];
     const web = a.web
-      ? `<a href="${a.web.href}" ${external(a.web.href) ? 'target="_blank" rel="noopener"' : ''} class="text-xs font-semibold text-slate-300 hover:text-white underline underline-offset-4">${a.web.label}</a>`
+      ? `<a href="${a.web.href}" ${external(a.web.href) ? 'target="_blank" rel="noopener"' : ''} class="text-xs font-semibold text-slate-300 hover:text-white underline underline-offset-4 py-2">${a.web.label}</a>`
       : '';
     return `
-          <article class="bg-white/[0.06] backdrop-blur-md rounded-3xl border border-white/10 ${c.ring} p-6 flex flex-col transition-all duration-300 hover:bg-white/[0.09]">
-            <div class="flex items-start gap-4">
-              ${icon(a, 72)}
+          <article class="bg-white/[0.06] backdrop-blur-md rounded-2xl md:rounded-3xl border border-white/10 ${c.ring} p-4 md:p-6 flex flex-col transition-all duration-300 hover:bg-white/[0.09]">
+            <div class="flex items-center md:items-start gap-3 md:gap-4">
+              <img src="/images/apps/${a.key}.webp" alt="${a.name} app icon" width="72" height="72" loading="lazy" class="shrink-0 w-14 h-14 md:w-[72px] md:h-[72px] rounded-2xl shadow-lg ring-1 ring-black/5">
               <div class="min-w-0">
-                <span class="inline-block px-2.5 py-0.5 ${c.chip} text-[10px] font-black uppercase tracking-widest rounded-full mb-1.5">${a.category}</span>
-                <h3 class="font-display font-black text-lg text-white leading-snug">${a.name}</h3>
-                <p class="text-sm font-semibold text-slate-300" lang="hi">${a.hi}</p>
+                <span class="inline-block px-2 py-0.5 ${c.chip} text-[10px] font-black uppercase tracking-widest rounded-full mb-1">${a.category}</span>
+                <h3 class="font-display font-black text-base md:text-lg text-white leading-snug">${a.name}</h3>
+                <p class="text-xs md:text-sm font-semibold text-slate-300" lang="hi">${a.hi}</p>
               </div>
             </div>
-            <p class="text-slate-300 text-sm leading-relaxed mt-4">${a.desc}</p>
-            <p class="text-slate-400 text-sm leading-relaxed mt-2" lang="hi">${a.descHi}</p>
-            <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
-              ${badge(a)}
+            <p class="text-slate-300 text-[13px] md:text-sm leading-relaxed mt-3 md:mt-4 line-clamp-2 md:line-clamp-none">${a.desc}</p>
+            <p class="hidden md:block text-slate-400 text-sm leading-relaxed mt-2" lang="hi">${a.descHi}</p>
+            <div class="mt-auto pt-3 md:pt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              ${badge(a, 36)}
               ${web}
             </div>
           </article>`;
   }).join('');
 
   return `
-    <section class="container mx-auto px-4 py-12" aria-labelledby="apps-heading">
-      <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-[3rem] p-8 md:p-14 text-white relative overflow-hidden shadow-2xl">
+    <section class="container mx-auto px-3 md:px-4 py-8 md:py-12" aria-labelledby="apps-heading">
+      <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 rounded-[2rem] md:rounded-[3rem] p-5 sm:p-8 md:p-14 text-white relative overflow-hidden shadow-2xl">
         <div class="absolute -top-32 -right-24 w-96 h-96 bg-primary-500 rounded-full blur-3xl opacity-20"></div>
         <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-violet-600 rounded-full blur-3xl opacity-20"></div>
         <div class="relative z-10">
-          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 md:gap-6 mb-5 md:mb-10">
             <div class="max-w-2xl">
-              <span class="inline-block px-4 py-1 bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest rounded-full mb-4">Official Mobile Apps · हमारे ऐप</span>
-              <h2 id="apps-heading" class="text-4xl md:text-5xl font-display font-black leading-tight">Get Our Apps on <span class="text-primary-400">Google Play</span></h2>
-              <p class="text-slate-300 mt-4">Free Android apps for daily puja, devotion, AI photo editing and ISRO space updates.</p>
-              <p class="text-slate-400 mt-1" lang="hi">रोज़ की पूजा, भक्ति, एआई फोटो एडिटिंग और इसरो की ताज़ा जानकारी के लिए हमारे मुफ़्त ऐप डाउनलोड करें।</p>
+              <span class="inline-block px-3 md:px-4 py-1 bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest rounded-full mb-3 md:mb-4">Official Mobile Apps · हमारे ऐप</span>
+              <h2 id="apps-heading" class="text-[28px] sm:text-4xl md:text-5xl font-display font-black leading-tight">Get Our Apps on <span class="text-primary-400">Google Play</span></h2>
+              <p class="text-sm md:text-base text-slate-300 mt-2 md:mt-4">Free Android apps for daily puja, devotion, AI photo editing and ISRO space updates.</p>
+              <p class="text-sm md:text-base text-slate-400 mt-1" lang="hi">पूजा, भक्ति, एआई फोटो और इसरो की जानकारी के लिए हमारे मुफ़्त ऐप।</p>
             </div>
-            <p class="text-xs font-bold uppercase tracking-widest text-slate-400">${APPS.length} free apps · No subscription</p>
+            <p class="text-[11px] md:text-xs font-bold uppercase tracking-widest text-slate-400">${APPS.length} free apps · No subscription</p>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">${cards}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-5">${cards}
           </div>
         </div>
       </div>
@@ -189,8 +189,8 @@ export function AppCard(key) {
   if (!a) return '';
   const c = ACCENTS[a.accent];
   return `
-      <section class="rounded-3xl bg-white border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-6" aria-label="${a.name} app">
-        ${icon(a, 88)}
+      <section class="rounded-3xl bg-white border border-slate-200 p-5 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-6" aria-label="${a.name} app">
+        ${icon(a, 72)}
         <div class="flex-1 min-w-0">
           <span class="inline-block px-2.5 py-0.5 ${c.light} text-[10px] font-black uppercase tracking-widest rounded-full mb-1.5">Free Android app</span>
           <h2 class="text-2xl font-display font-black text-slate-900">${a.name} <span class="text-base font-bold text-slate-500" lang="hi">· ${a.hi}</span></h2>

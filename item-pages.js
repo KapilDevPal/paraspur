@@ -10,7 +10,7 @@
  * header and scripts are the same as every other page).
  */
 import { esc, safeUrl } from './src/html.js'
-import { mehndiCard, promptCard, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
+import { mehndiCard, promptCard, countsText, promptDescription, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
 import { INCLUDES } from './src/components/apps.js'
 
 const SITE = 'https://paraspur.com'
@@ -29,14 +29,23 @@ const fitTitle = (main, suffix, max = 65) => `${cut(clean(main), Math.max(20, ma
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`
 const day = (iso) => String(iso || '').slice(0, 10) || undefined
 
-/** All items from a paged API list (50 a page; stops at 2,000 to keep builds quick). */
-export async function fetchAll(api, path, key) {
+/**
+ * All items from a paged API list (50 a page; stops at 2,000 to keep builds quick).
+ * `query` adds e.g. "sort=trending", so related prompts and the feeds list the most used first.
+ */
+export async function fetchAll(api, path, key, query = '') {
   const items = []
+  const seen = new Set()
   for (let page = 1; page <= 40; page++) {
-    const res = await fetch(`${api}${path}?per_page=50&page=${page}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
+    const res = await fetch(`${api}${path}?${query ? `${query}&` : ''}per_page=50&page=${page}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
     if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`)
     const data = await res.json()
-    items.push(...(data[key] || []))
+    // A score can change while paging: never list an item twice.
+    for (const item of data[key] || []) {
+      if (seen.has(item.id)) continue
+      seen.add(item.id)
+      items.push(item)
+    }
     if (!data.has_more) break
   }
   return items
@@ -47,6 +56,14 @@ function related(item, all) {
   const others = all.filter((x) => x.id !== item.id)
   const same = others.filter((x) => x.category?.slug && x.category.slug === item.category?.slug)
   return [...same, ...others.filter((x) => !same.includes(x))].slice(0, 8)
+}
+
+/** Views, likes, shares and copies from the API's stats as schema.org counters (only those above 0). */
+function interactions(stats) {
+  const list = [['ViewAction', stats?.views], ['LikeAction', stats?.likes], ['ShareAction', stats?.shares], ['UseAction', stats?.copies]]
+    .filter(([, n]) => Number(n) > 0)
+    .map(([type, n]) => ({ '@type': 'InteractionCounter', interactionType: `https://schema.org/${type}`, userInteractionCount: Number(n) }))
+  return list.length ? list : undefined
 }
 
 function headTags({ title, description, url, image, imageAlt, schema, feed }) {
@@ -165,7 +182,7 @@ export function promptPage(p, all) {
   const url = SITE + itemPath(PROMPT_BASE, p, 'ai-prompt')
   const image = safeUrl(p.image_url) || safeUrl(p.thumbnail_url)
   const cat = p.category?.name || 'AI Prompt'
-  const desc = clean(p.description)
+  const desc = clean(promptDescription(p))
   const tools = String(p.ai_tool || '').split(/,|\/|\||&|\band\b/i).map((t) => TOOL_LINKS[t.trim().toLowerCase()]).filter(Boolean)
   const toolNames = clean(p.ai_tool) || 'ChatGPT and Gemini'
   const title = fitTitle(p.title, 'AI Photo Prompt')
@@ -182,6 +199,7 @@ export function promptPage(p, all) {
       isPartOf: { '@type': 'CollectionPage', name: 'Trending AI Photo Prompts', url: `${SITE}${PROMPT_BASE}` },
       publisher: PUBLISHER, isAccessibleForFree: true, mainEntityOfPage: url,
       speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#prompt-text'] },
+      interactionStatistic: interactions(p.stats),
     },
     {
       // Step by step, with the prompt itself, so assistants can walk a user through it.
@@ -200,22 +218,23 @@ export function promptPage(p, all) {
   ]
 
   const main = `
-  <div class="container mx-auto px-4 max-w-6xl" style="--accent:#5B3DF5;--accent-soft:#ECE8FF">${crumbsNav(trail)}
+  <div class="container mx-auto px-4 max-w-6xl" style="--accent:#3A0CA3;--accent-soft:#F1EDFB">${crumbsNav(trail)}
     <article class="grid md:grid-cols-2 gap-5 md:gap-8 items-start">
       <figure class="-mx-4 md:mx-0 bg-white md:rounded-3xl md:border border-slate-200 overflow-hidden">
         ${image ? `<img src="${esc(image)}" alt="${esc(p.title)} – AI photo example" fetchpriority="high" class="w-full h-auto max-h-[70vh] object-contain bg-slate-100">` : ''}
       </figure>
       <div>
-        <p class="text-xs font-bold uppercase tracking-wider text-[#7209B7]">${esc(cat)}${p.ai_tool ? ` · Works with ${esc(p.ai_tool)}` : ''}</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#3A0CA3]">${esc(cat)}${p.ai_tool ? ` · Works with ${esc(p.ai_tool)}` : ''}</p>
         <h1 class="text-3xl md:text-4xl font-display font-black text-slate-900 mt-1">${esc(p.title)}</h1>
+        ${countsText(p.stats) ? `<p class="text-sm text-[#9C9CA6] mt-1">${esc(countsText(p.stats))}</p>` : ''}
         ${desc ? `<p class="text-slate-600 mt-3">${esc(desc)}</p>` : ''}
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mt-6 mb-2">The prompt</h2>
         <p id="prompt-text" class="p-4 bg-[#EEF0F4] border border-[#E7E8EC] text-[#14151A] text-[15px] leading-[22px] rounded-xl whitespace-pre-wrap select-all">${esc(p.prompt)}</p>
         <div class="grid grid-cols-2 md:flex md:flex-wrap gap-3 mt-4">
-          <button type="button" data-copy="#prompt-text" class="${btnLg} col-span-2 bg-[#5B3DF5] text-white hover:bg-[#4A2FD9]">Copy prompt</button>
-          ${tools.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener" class="${btn} bg-white border border-slate-200 hover:border-[#5B3DF5]">Open ${name}</a>`).join('\n          ')}
+          <button type="button" data-copy="#prompt-text" class="${btnLg} col-span-2 bg-[#3A0CA3] text-white hover:bg-[#2B1A6B]">Copy prompt</button>
+          ${tools.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener" class="${btn} bg-white border border-slate-200 hover:border-[#3A0CA3]">Open ${name}</a>`).join('\n          ')}
           <a href="${whatsapp(`${clean(p.title)} – AI photo prompt:`, url)}" target="_blank" rel="noopener" class="${btn} bg-[#25D366] text-white hover:bg-[#1da851]">WhatsApp</a>
-          <button type="button" data-share class="${btn} ${tools.length % 2 ? '' : 'col-span-2 '}bg-white border border-slate-200 hover:border-[#5B3DF5]">Share</button>
+          <button type="button" data-share class="${btn} ${tools.length % 2 ? '' : 'col-span-2 '}bg-white border border-slate-200 hover:border-[#3A0CA3]">Share</button>
         </div>
         <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 text-sm text-slate-600">
           <h2 class="text-base font-bold text-slate-900 mb-2">How to use it</h2>
@@ -235,7 +254,7 @@ export function promptPage(p, all) {
         <h2 id="more-title" class="text-2xl font-display font-black text-slate-900">More AI photo prompts</h2>
         <a href="${PROMPT_BASE}" class="shrink-0 text-sm font-bold text-[#3A0CA3] hover:underline">All prompts →</a>
       </div>
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">${more.map((x) => promptCard(x, false, { link: true })).join('')}</div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">${more.map((x) => promptCard(x)).join('')}</div>
     </section>` : ''}
     <div class="mt-12">${INCLUDES['app-trending-ai-prompts']()}</div>
   </div>`

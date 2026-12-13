@@ -102,3 +102,8 @@ html:has(dialog.sheet[open]) { overflow: hidden; }
 /* Category rail scrolls on its own without a visible bar. */
 .rail { scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
+/* Sideways rows (/aiprompt/ categories and prompt rows) without a visible bar. */
+.hscroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hscroll::-webkit-scrollbar { display: none; }
+/* The prompt picture full screen. */
+dialog.zoom { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; }

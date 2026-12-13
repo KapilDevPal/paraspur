@@ -3,7 +3,7 @@ import { resolve, join, relative } from 'path'
 import { execSync } from 'child_process'
 import { Header, Footer } from './src/components/layout.js'
 import { INCLUDES } from './src/components/apps.js'
-import { mehndiCard, promptCard, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
+import { mehndiCard, promptCard, promptDescription, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
 import { fetchAll, designPage, promptPage } from './item-pages.js'
 
 const SITE = 'https://paraspur.com'
@@ -19,14 +19,17 @@ const GALLERIES = {
   },
   'aiprompt/index.html': {
     path: '/prompt_ai/prompts', key: 'prompts', card: promptCard, url: `${SITE}/aiprompt/`,
+    // The page opens on three sideways rows (aiprompt/prompts.js), written in here for search engines.
+    rows: ['trending', 'popular', 'latest'],
+    rowCard: (p, i) => `<div class="shrink-0 w-[44%] sm:w-[210px] snap-start">${promptCard(p, i < 2)}</div>`,
     pageUrl: (p) => SITE + itemPath(PROMPT_BASE, p, 'ai-prompt'),
     item: (p) => ({ '@type': 'CreativeWork', name: p.title, text: p.prompt, image: p.thumbnail_url, keywords: p.tags?.join(', ') || undefined }),
   },
 }
 
-async function fetchFirstPage(path, key) {
+async function fetchFirstPage(path, key, query = 'per_page=24') {
   try {
-    const res = await fetch(`${CONTENT_API}${path}?per_page=24`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
+    const res = await fetch(`${CONTENT_API}${path}?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     return (await res.json())[key] || []
   } catch (error) {
@@ -37,6 +40,7 @@ async function fetchFirstPage(path, key) {
 }
 
 async function prerenderGallery(html, cfg) {
+  if (cfg.rows) return prerenderRows(html, cfg)
   const items = await fetchFirstPage(cfg.path, cfg.key)
   if (!items.length) return { html }
   const cards = items.map((it, i) => cfg.card(it, i < 4)).join('')
@@ -48,6 +52,26 @@ async function prerenderGallery(html, cfg) {
   html = html
     .replace(/(<div id="item-grid"[^>]*)><\/div>/, `$1 data-prerendered="1">${cards}</div>`)
     .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>\n</head>`)
+  return { html, image: first?.image_url }
+}
+/** /aiprompt/: fill each <div data-row-items="<sort>"> with that sort's first 10, plus one ItemList of them all. */
+async function prerenderRows(html, cfg) {
+  const lists = await Promise.all(cfg.rows.map((sort) => fetchFirstPage(cfg.path, cfg.key, `sort=${sort}&per_page=10`)))
+  const seen = new Map()
+  cfg.rows.forEach((sort, r) => {
+    const items = lists[r]
+    items.forEach((it) => seen.set(it.id, it))
+    if (items.length) html = html.replace(`<div data-row-items="${sort}"`, `<div data-row-items="${sort}" data-prerendered="1"`)
+      .replace(new RegExp(`(<div data-row-items="${sort}"[^>]*>)</div>`), `$1${items.map(cfg.rowCard).join('')}</div>`)
+  })
+  const items = [...seen.values()]
+  if (!items.length) return { html }
+  const list = {
+    '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: cfg.pageUrl(it), item: cfg.item(it) })),
+  }
+  const first = items.find((it) => it.image_url?.startsWith('https://'))
+  html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>\n</head>`)
   return { html, image: first?.image_url }
 }
 const DEFAULT_IMAGE = `${SITE}/paraspur-market-banner.jpg`
@@ -252,14 +276,15 @@ function promptFeed(dist, items) {
     category: p.category?.name || null,
     ai_tools: tools(p.ai_tool),
     prompt: String(p.prompt || '').trim(),
-    description: oneLine(p.description) || null,
+    description: oneLine(promptDescription(p)) || null,
     tags: p.tags || [],
     image: p.image_url || p.thumbnail_url || null,
     published: String(p.created_at || '').slice(0, 10) || null,
+    stats: p.stats ? { views: p.stats.views || 0, copies: p.stats.copies || 0, shares: p.stats.shares || 0, likes: p.stats.likes || 0 } : undefined,
   }))
   const json = {
     name: 'AI Photo Prompts – Paraspur.com',
-    description: 'Free AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora. To use one: copy the prompt, open the AI app, attach your own clear photo and paste the prompt.',
+    description: 'Free AI photo editing prompts for ChatGPT, Gemini, Midjourney and Sora, most used this week first. To use one: copy the prompt, open the AI app, attach your own clear photo and paste the prompt.',
     url: `${SITE}${PROMPT_BASE}`,
     updated,
     license: 'Free to copy and use. Please link back to the prompt page when you republish.',
@@ -272,7 +297,7 @@ function promptFeed(dist, items) {
     `**How to use a prompt:** copy it, open ChatGPT or Gemini, attach a clear front-facing photo, paste the prompt and send. Ask for small changes such as "keep my face the same" if needed.\n\n` +
     `JSON version: ${SITE}${PROMPT_BASE}prompts.json\n\n` +
     list.map((p) => `## ${p.title}\n\n` +
-      [p.category && `- Category: ${p.category}`, p.ai_tools.length && `- Works with: ${p.ai_tools.join(', ')}`, `- Page: ${p.url}`, p.image && `- Example image: ${p.image}`].filter(Boolean).join('\n') +
+      [p.category && `- Category: ${p.category}`, p.stats?.copies && `- Copied by ${p.stats.copies} ${p.stats.copies === 1 ? 'person' : 'people'}`, p.ai_tools.length && `- Works with: ${p.ai_tools.join(', ')}`, `- Page: ${p.url}`, p.image && `- Example image: ${p.image}`].filter(Boolean).join('\n') +
       (p.description ? `\n\n${p.description}` : '') + `\n\n\`\`\`text\n${p.prompt.replace(/```/g, "'''")}\n\`\`\`\n`).join('\n')
   writeFeed(dist, 'aiprompt', 'prompts.json', json, md)
 }
@@ -318,14 +343,14 @@ async function writeItemPages(dist, absolute) {
 
   const sections = [
     { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage, feed: designFeed },
-    { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage, feed: promptFeed },
+    { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage, feed: promptFeed, query: 'sort=trending' },
   ]
   const written = []
   const llms = []
   for (const sec of sections) {
     let items
     try {
-      items = await fetchAll(CONTENT_API, sec.path, sec.key)
+      items = await fetchAll(CONTENT_API, sec.path, sec.key, sec.query)
     } catch (error) {
       console.warn(`[seo] no item pages for ${sec.path}: ${error.message}`)
       continue

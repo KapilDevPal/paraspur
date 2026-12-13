@@ -54,29 +54,48 @@ export function mehndiCard(d, eager = false) {
     </a>`;
 }
 
-/**
- * @param {object} p        prompt
- * @param {boolean} eager   first cards on the page load at once
- * @param {object} [opts]   { link: true } swaps the Copy button for a link to the
- *                          prompt's page (used on single-prompt pages)
+/** 1520 → "1.5k", 2300000 → "2.3M". */
+export function shortCount(n) {
+  n = Number(n) || 0;
+  if (n < 1000) return String(n);
+  const [d, u] = n < 1e6 ? [1e3, 'k'] : [1e6, 'M'];
+  return `${(n / d).toFixed(n < 10 * d ? 1 : 0).replace(/\.0$/, '')}${u}`;
+}
+
+/** "12 copies · 4 likes" from a prompt's stats; '' when both are 0 or missing. */
+export function countsText(stats) {
+  const part = (n, one, many) => (n > 0 ? `${shortCount(n)} ${n === 1 ? one : many}` : '');
+  return [part(stats?.copies, 'copy', 'copies'), part(stats?.likes, 'like', 'likes')].filter(Boolean).join(' · ');
+}
+
+/** Description, unless it is empty or an admin paste of raw JSON. */
+export function promptDescription(p) {
+  const d = String(p.description || '').trim();
+  return /^[[{]/.test(d) ? '' : d;
+}
+
+/*
+ * Prompt cards follow the Trending AI Prompt app: a white card with a soft
+ * shadow, the whole 4:5 picture (not cropped), the title, a short description,
+ * the category and the counts. The card links to the prompt's own page; on
+ * /aiprompt/ a click opens the popup instead.
  */
-export function promptCard(p, eager = false, opts = {}) {
+export function promptCard(p, eager = false) {
   const thumb = safeUrl(p.thumbnail_url);
   const href = esc(itemPath(PROMPT_BASE, p, 'ai-prompt'));
-  const action = opts.link
-    ? `<a href="${href}" class="w-full h-8 inline-flex items-center justify-center rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] text-[13px] font-bold">View prompt</a>`
-    : `<button type="button" data-no-open data-copy="${esc(p.id)}" class="w-full h-8 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)] text-[13px] font-bold active:opacity-75">Copy</button>`;
+  const counts = countsText(p.stats);
+  const about = promptDescription(p) || p.prompt;
   return `
-    <article data-open="${esc(p.id)}" class="group cursor-pointer flex flex-col bg-white rounded-xl border border-[#E7E8EC] overflow-hidden hover:shadow-lg transition">
-      <a href="${href}" class="relative block aspect-[3/4] bg-[#EEF0F4] overflow-hidden" tabindex="-1" aria-hidden="true">
-        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title)} – AI photo example" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-cover group-hover:scale-105 transition duration-300">` : ''}
-        ${p.ai_tool ? tag(p.ai_tool) : ''}
+    <article data-open="${esc(p.id)}" class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] hover:shadow-[0_2px_4px_rgba(21,21,27,.06),0_12px_28px_-8px_rgba(58,12,163,.25)] transition cursor-pointer">
+      <a href="${href}" class="block aspect-[4/5] bg-[#F1EDFB]" tabindex="-1" aria-hidden="true">
+        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title)} – AI photo example" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-contain">` : ''}
       </a>
-      <div class="px-2 pt-2 flex-1">
-        <h3 class="text-[13.5px] font-bold text-[#14151A] truncate"><a href="${href}">${esc(p.title)}</a></h3>
-        <p class="text-[11.5px] leading-[15px] text-[#5F6370] line-clamp-2 mt-0.5">${esc(p.prompt)}</p>
+      <div class="flex-1 flex flex-col p-2.5 md:p-3">
+        <h3 class="font-display text-[14px] md:text-[15px] font-extrabold leading-[1.25] text-[#15151B] line-clamp-2"><a href="${href}">${esc(p.title)}</a></h3>
+        <p class="text-[12px] leading-[16px] text-[#6B6B76] line-clamp-2 mt-1">${esc(about)}</p>
+        <p class="mt-auto pt-2 text-[11.5px] font-semibold text-[#3A0CA3] truncate">${esc(p.category?.name || 'AI Prompt')}</p>
+        ${counts ? `<p class="text-[11.5px] text-[#9C9CA6] truncate">${esc(counts)}</p>` : ''}
       </div>
-      <div class="p-2">${action}</div>
     </article>`;
 }
 
@@ -88,7 +107,7 @@ const CATEGORY_EMOJI = [
   [/portrait|royal|king|queen/, '👑'], [/boy|men|man/, '🧑'], [/girl|women|woman|saree/, '👩'],
   [/vintage|retro|old/, '📷'], [/god|bhakti|devotional/, '🙏'], [/simple|easy|minimal/, '🌿'],
 ];
-const emojiFor = (c) => c.emoji || CATEGORY_EMOJI.find(([re]) => re.test(`${c.slug} ${c.name}`.toLowerCase()))?.[1] || '🖼️';
+export const emojiFor = (c) => c.emoji || CATEGORY_EMOJI.find(([re]) => re.test(`${c.slug} ${c.name}`.toLowerCase()))?.[1] || '🖼️';
 
 /** One entry of the left category rail (app style: picture tile, label, accent bar when active). */
 export function railItem(c, active) {

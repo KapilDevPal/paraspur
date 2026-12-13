@@ -108,18 +108,16 @@
 <body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
   <div id="header-container"></div>
 
-  <main class="pb-10 md:py-10" style="--accent:#5B3DF5;--accent-soft:#ECE8FF">
+  <main class="pb-10 md:py-8" style="--accent:#5B3DF5;--accent-soft:#ECE8FF">
     <div class="container mx-auto md:px-4 max-w-6xl">
-      <!-- Header: like the Trending AI Prompt app on phones, a banner from md up -->
-      <section class="bg-white border-b border-[#E7E8EC] px-4 pt-4 pb-3 md:border-0 md:rounded-3xl md:bg-gradient-to-br md:from-[#2B1A6B] md:via-[#3A0CA3] md:to-[#7209B7] md:text-white md:p-12 md:mb-8">
-        <span class="hidden md:inline-block px-4 py-1.5 bg-white/15 text-indigo-100 text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · Copy in one tap · Updated daily</span>
-        <h1 id="page-title" class="text-[22px] leading-tight tracking-tight font-extrabold text-[#14151A] md:text-6xl md:font-display md:font-black md:text-white md:mb-2">AI Photo Prompts <span class="block text-[15px] font-bold text-[#5B3DF5] md:text-3xl md:font-display md:font-black md:text-indigo-200 md:mt-2" lang="hi">एआई फोटो प्रॉम्प्ट – कॉपी करें, फोटो बनाएं</span></h1>
-        <p id="quick-answer" class="text-[13px] leading-snug text-[#5F6370] mt-1.5 md:text-lg md:leading-relaxed md:text-indigo-100 md:max-w-2xl md:mt-4">Free, ready-made prompts for <strong>ChatGPT</strong>, <strong>Gemini</strong> and Midjourney. Copy a prompt, upload your own photo in the AI app and paste it to get a couple, wedding, festival, royal or anime picture.</p>
-        <p class="hidden md:block text-base text-indigo-100/80 max-w-2xl mt-2" lang="hi">प्रॉम्प्ट कॉपी करें, ChatGPT या Gemini में अपनी फोटो लगाएं और प्रॉम्प्ट पेस्ट करें।</p>
-        <form id="search-form" class="relative mt-3 md:mt-8 md:max-w-xl" role="search">
+      <!-- Header: plain, like the Trending AI Prompt app (no banner card) -->
+      <section class="bg-white border-b border-[#E7E8EC] px-4 pt-4 pb-3 md:bg-transparent md:border-0 md:px-0 md:pt-2 md:pb-2 md:mb-6">
+        <h1 id="page-title" class="text-[22px] md:text-3xl leading-tight tracking-tight font-extrabold text-[#14151A]">AI Photo Prompts <span class="block text-[15px] md:text-lg font-bold text-[#5B3DF5] mt-0.5" lang="hi">एआई फोटो प्रॉम्प्ट – कॉपी करें, फोटो बनाएं</span></h1>
+        <p id="quick-answer" class="text-[13px] md:text-[15px] leading-snug text-[#5F6370] mt-1.5 max-w-3xl">Free, ready-made prompts for <strong>ChatGPT</strong>, <strong>Gemini</strong> and Midjourney. Copy a prompt, upload your own photo in the AI app and paste it to get a couple, wedding, festival, royal or anime picture.</p>
+        <form id="search-form" class="relative mt-3 md:mt-4 md:max-w-xl" role="search">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#5F6370]" aria-hidden="true">⌕</span>
           <input id="search-input" type="search" placeholder="Search couple, wedding, anime…" autocomplete="off" enterkeyhint="search"
-            class="w-full h-[42px] pl-9 pr-4 bg-[#EEF0F4] md:bg-white rounded-xl text-[15px] text-[#14151A] placeholder:text-[#5F6370] focus:outline-none focus:ring-2 focus:ring-[#5B3DF5]/30" aria-label="Search prompts">
+            class="w-full h-[42px] pl-9 pr-4 bg-[#EEF0F4] rounded-xl text-[15px] text-[#14151A] placeholder:text-[#5F6370] focus:outline-none focus:ring-2 focus:ring-[#5B3DF5]/30" aria-label="Search prompts">
         </form>
       </section>
 

@@ -111,18 +111,16 @@
 <body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
   <div id="header-container"></div>
 
-  <main class="pb-10 md:py-10" style="--accent:#651F2B;--accent-soft:#F7E9EB">
+  <main class="pb-10 md:py-8" style="--accent:#651F2B;--accent-soft:#F7E9EB">
     <div class="container mx-auto md:px-4 max-w-6xl">
-      <!-- Header: app style on phones, a banner from md up -->
-      <section class="bg-white border-b border-[#E7E8EC] px-4 pt-4 pb-3 md:border-0 md:rounded-3xl md:bg-[#651F2B] md:text-[#FFF9F0] md:p-12 md:mb-8">
-        <span class="hidden md:inline-block px-4 py-1.5 bg-[#C6A15B]/20 text-[#E8D5AA] text-xs font-black uppercase tracking-widest rounded-full mb-4">Free · Updated daily</span>
-        <h1 id="page-title" class="text-[22px] leading-tight tracking-tight font-extrabold text-[#14151A] md:text-6xl md:font-display md:font-black md:text-[#FFF9F0] md:mb-2">Mehndi Design Gallery <span class="block text-[15px] font-bold text-[#651F2B] md:text-3xl md:font-display md:font-black md:text-[#E8D5AA] md:mt-2" lang="hi">मेहंदी डिज़ाइन – दुल्हन, अरबी और आसान</span></h1>
-        <p id="quick-answer" class="text-[13px] leading-snug text-[#5F6370] mt-1.5 md:text-lg md:leading-relaxed md:text-[#E8D5AA] md:max-w-2xl md:mt-4">Free mehndi design photos: <strong>bridal</strong> full hand, <strong>Arabic</strong>, mandala, finger, feet and kids. Tap a design to see it full size and send it to your mehndi artist on WhatsApp.</p>
-        <p class="hidden md:block text-base text-[#E8D5AA]/80 max-w-2xl mt-2" lang="hi">किसी भी डिज़ाइन पर टैप करें, बड़ी फोटो देखें और WhatsApp पर अपनी मेहंदी वाली को भेजें।</p>
-        <form id="search-form" class="relative mt-3 md:mt-8 md:max-w-xl" role="search">
+      <!-- Header: plain, like the Trending AI Prompt app (no banner card) -->
+      <section class="bg-white border-b border-[#E7E8EC] px-4 pt-4 pb-3 md:bg-transparent md:border-0 md:px-0 md:pt-2 md:pb-2 md:mb-6">
+        <h1 id="page-title" class="text-[22px] md:text-3xl leading-tight tracking-tight font-extrabold text-[#14151A]">Mehndi Design Gallery <span class="block text-[15px] md:text-lg font-bold text-[#651F2B] mt-0.5" lang="hi">मेहंदी डिज़ाइन – दुल्हन, अरबी और आसान</span></h1>
+        <p id="quick-answer" class="text-[13px] md:text-[15px] leading-snug text-[#5F6370] mt-1.5 max-w-3xl">Free mehndi design photos: <strong>bridal</strong> full hand, <strong>Arabic</strong>, mandala, finger, feet and kids. Tap a design to see it full size and send it to your mehndi artist on WhatsApp.</p>
+        <form id="search-form" class="relative mt-3 md:mt-4 md:max-w-xl" role="search">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#5F6370]" aria-hidden="true">⌕</span>
           <input id="search-input" type="search" placeholder="Search bridal, arabic, dulhan…" autocomplete="off" enterkeyhint="search"
-            class="w-full h-[42px] pl-9 pr-4 bg-[#EEF0F4] md:bg-white rounded-xl text-[15px] text-[#14151A] placeholder:text-[#5F6370] focus:outline-none focus:ring-2 focus:ring-[#651F2B]/30" aria-label="Search designs">
+            class="w-full h-[42px] pl-9 pr-4 bg-[#EEF0F4] rounded-xl text-[15px] text-[#14151A] placeholder:text-[#5F6370] focus:outline-none focus:ring-2 focus:ring-[#651F2B]/30" aria-label="Search designs">
         </form>
       </section>
 

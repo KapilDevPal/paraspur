@@ -52,7 +52,6 @@ const NEWS = [
   ['/gonda/index.html', '🗺️', 'Gonda District Guide', 'गोंडा जिला'],
   ['/lucknow/index.html', '🏛️', 'Lucknow Guide', 'लखनऊ'],
   ['/info/history.html', '📜', 'History of Paraspur', 'इतिहास'],
-  ['/devotional/index.html', '🙏', 'Bhakti Corner', 'भक्ति'],
 ];
 
 const logo = `

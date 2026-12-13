@@ -25,3 +25,6 @@ document.addEventListener('click', async (event) => {
     if (result) window.gtag?.('event', 'share', { method: result, item: location.pathname });
   }
 });
+
+// Prompt pages: invite phone visitors to install the app.
+if (location.pathname.startsWith('/aiprompt/')) import('./app-install-popup.js').then((m) => m.startInstallPopup());

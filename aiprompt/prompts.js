@@ -14,6 +14,7 @@
  */
 import { apiGet, copyText, debounce, esc, safeUrl, shareLink } from '../src/content-api.js';
 import { promptCard, countsText, promptDescription, emojiFor, itemPath, PROMPT_BASE } from '../src/content-cards.js';
+import { startInstallPopup } from '../src/app-install-popup.js';
 import { enabled as likesOn, deviceId, track, isLiked, toggleLike } from '../src/prompt-track.js';
 
 const $ = (id) => document.getElementById(id);
@@ -207,12 +208,12 @@ document.addEventListener('click', (event) => {
 
 // ---------------------------------------------------------------- home rows
 
-const rowCard = (p, i) => `<div class="shrink-0 w-[44%] sm:w-[210px] snap-start">${promptCard(p, i < 2)}</div>`;
+const rowCard = (p, i) => `<div class="shrink-0 w-[40%] sm:w-[190px] snap-start">${promptCard(p, i < 2)}</div>`;
 
 async function loadRow(sort) {
   const box = document.querySelector(`[data-row-items="${sort}"]`);
   const prerendered = box.children.length > 0; // written in at build time by seo-plugin.js
-  if (!prerendered) box.innerHTML = Array.from({ length: 4 }, () => '<div class="shrink-0 w-[44%] sm:w-[210px] aspect-[4/6] rounded-2xl bg-[#ECEAF2] animate-pulse"></div>').join('');
+  if (!prerendered) box.innerHTML = Array.from({ length: 4 }, () => '<div class="shrink-0 w-[40%] sm:w-[190px] aspect-[4/6] rounded-2xl bg-[#ECEAF2] animate-pulse"></div>').join('');
   try {
     const data = await apiGet('/prompt_ai/prompts', withDevice({ sort, per_page: ROW_SIZE }));
     return { sort, box, rows: (data.prompts || []).map(remember) };
@@ -561,3 +562,6 @@ Promise.all([loadCategories(), loadHome()]).then(() => {
 });
 const startId = new URL(location.href).searchParams.get('id');
 if (startId && UUID.test(startId)) openById(startId);
+
+// Phones: invite to install the app (once every few days).
+startInstallPopup();

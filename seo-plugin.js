@@ -21,7 +21,7 @@ const GALLERIES = {
     path: '/prompt_ai/prompts', key: 'prompts', card: promptCard, url: `${SITE}/aiprompt/`,
     // The page opens on three sideways rows (aiprompt/prompts.js), written in here for search engines.
     rows: ['trending', 'popular', 'latest'],
-    rowCard: (p, i) => `<div class="shrink-0 w-[44%] sm:w-[210px] snap-start">${promptCard(p, i < 2)}</div>`,
+    rowCard: (p, i) => `<div class="shrink-0 w-[40%] sm:w-[190px] snap-start">${promptCard(p, i < 2)}</div>`,
     pageUrl: (p) => SITE + itemPath(PROMPT_BASE, p, 'ai-prompt'),
     item: (p) => ({ '@type': 'CreativeWork', name: p.title, text: p.prompt, image: p.thumbnail_url, keywords: p.tags?.join(', ') || undefined }),
   },

@@ -87,14 +87,14 @@ export function promptCard(p, eager = false) {
   const about = promptDescription(p) || p.prompt;
   return `
     <article data-open="${esc(p.id)}" class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] hover:shadow-[0_2px_4px_rgba(21,21,27,.06),0_12px_28px_-8px_rgba(58,12,163,.25)] transition cursor-pointer">
-      <a href="${href}" class="block aspect-[4/5] bg-[#F1EDFB]" tabindex="-1" aria-hidden="true">
-        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title)} – AI photo example" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-contain">` : ''}
+      <a href="${href}" class="block aspect-square md:aspect-[4/5] bg-[#F1EDFB] overflow-hidden" tabindex="-1" aria-hidden="true">
+        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(p.title)} – AI photo example" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-cover object-top md:object-contain">` : ''}
       </a>
-      <div class="flex-1 flex flex-col p-2.5 md:p-3">
-        <h3 class="font-display text-[14px] md:text-[15px] font-extrabold leading-[1.25] text-[#15151B] line-clamp-2"><a href="${href}">${esc(p.title)}</a></h3>
-        <p class="text-[12px] leading-[16px] text-[#6B6B76] line-clamp-2 mt-1">${esc(about)}</p>
-        <p class="mt-auto pt-2 text-[11.5px] font-semibold text-[#3A0CA3] truncate">${esc(p.category?.name || 'AI Prompt')}</p>
-        ${counts ? `<p class="text-[11.5px] text-[#9C9CA6] truncate">${esc(counts)}</p>` : ''}
+      <div class="flex-1 flex flex-col px-2.5 pt-2 pb-2.5">
+        <h3 class="font-display text-[13.5px] md:text-[15px] font-extrabold leading-[1.25] text-[#15151B] truncate"><a href="${href}">${esc(p.title)}</a></h3>
+        <p class="hidden md:block text-[12px] leading-[16px] text-[#6B6B76] line-clamp-2 mt-1">${esc(about)}</p>
+        <p class="mt-0.5 md:mt-auto md:pt-2 text-[11.5px] leading-[15px] font-semibold text-[#3A0CA3] truncate">${esc(p.category?.name || 'AI Prompt')}</p>
+        ${counts ? `<p class="text-[11px] leading-[15px] text-[#9C9CA6] truncate">${esc(counts)}</p>` : ''}
       </div>
     </article>`;
 }

@@ -111,16 +111,16 @@
   <main class="pb-10 md:pt-6" style="--accent:#3A0CA3;--accent-soft:#F1EDFB">
     <div class="container mx-auto md:px-4 max-w-6xl">
       <!-- Header: plain, like the Trending AI Prompt app (no banner card) -->
-      <section class="px-4 pt-4 md:px-0 md:pt-2">
-        <h1 id="page-title" class="font-display text-[24px] md:text-[34px] leading-tight tracking-tight font-extrabold text-[#15151B]">AI Photo Prompts <span class="block text-[15px] md:text-lg font-bold text-[#3A0CA3] mt-0.5" lang="hi">एआई फोटो प्रॉम्प्ट – कॉपी करें, फोटो बनाएं</span></h1>
-        <p id="quick-answer" class="text-[13px] md:text-[15px] leading-snug text-[#6B6B76] mt-1.5 max-w-3xl">Free, ready-made prompts for <strong>ChatGPT</strong>, <strong>Gemini</strong> and Midjourney. Copy a prompt, upload your own photo in the AI app and paste it to get a couple, wedding, festival, royal or anime picture.</p>
-        <form id="search-form" class="relative mt-3 md:mt-4 md:max-w-xl" role="search">
+      <section class="px-4 pt-3 md:px-0 md:pt-2">
+        <h1 id="page-title" class="font-display text-[20px] md:text-[30px] leading-tight tracking-tight font-extrabold text-[#15151B]">AI Photo Prompts <span class="text-[13px] md:text-base font-bold text-[#3A0CA3] whitespace-nowrap" lang="hi">· एआई फोटो प्रॉम्प्ट</span></h1>
+        <p id="quick-answer" class="text-[12.5px] md:text-[14px] leading-snug text-[#6B6B76] mt-1 max-w-3xl line-clamp-2 md:line-clamp-none">Free prompts for <strong>ChatGPT</strong> and <strong>Gemini</strong>: copy one, add your photo in the AI app and paste it to get a couple, wedding, festival, royal or anime picture.</p>
+        <form id="search-form" class="relative mt-2.5 md:mt-4 md:max-w-xl" role="search">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-[#9C9CA6]" aria-hidden="true">⌕</span>
           <input id="search-input" type="search" placeholder="Search couple, anime, portrait" autocomplete="off" enterkeyhint="search"
-            class="w-full h-12 pl-10 pr-4 bg-white rounded-full text-[15px] text-[#15151B] placeholder:text-[#9C9CA6] shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] focus:outline-none focus:ring-2 focus:ring-[#3A0CA3]/40" aria-label="Search prompts">
+            class="w-full h-11 md:h-12 pl-10 pr-4 bg-white rounded-full text-[15px] text-[#15151B] placeholder:text-[#9C9CA6] shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] focus:outline-none focus:ring-2 focus:ring-[#3A0CA3]/40" aria-label="Search prompts">
         </form>
         <!-- Get the app: the right store for this phone (prompts.js) -->
-        <div id="app-bar" class="mt-3 md:max-w-xl flex items-center gap-3 bg-[#F1EDFB] rounded-2xl p-2.5 pr-3">
+        <div id="app-bar" class="hidden mt-3 md:max-w-xl md:flex items-center gap-3 bg-[#F1EDFB] rounded-2xl p-2.5 pr-3">
           <img src="/images/apps/trending-ai-prompts.webp" alt="" width="40" height="40" class="w-10 h-10 rounded-xl shrink-0" loading="lazy">
           <p class="flex-1 min-w-0 text-[12.5px] leading-tight text-[#6B6B76]"><strong class="block text-[13.5px] text-[#15151B]">Get the app</strong>Trending AI Prompt – free, new prompts every day</p>
           <a data-store="android" href="https://play.google.com/store/apps/details?id=com.trendingaiprompt.app" target="_blank" rel="noopener" class="shrink-0 h-9 px-3.5 inline-flex items-center rounded-full bg-[#3A0CA3] hover:bg-[#2B1A6B] text-white text-[12.5px] font-bold">Google Play</a>
@@ -129,7 +129,7 @@
       </section>
 
       <!-- Categories: round pictures, sideways on phones -->
-      <nav aria-label="Categories" class="sticky top-[72px] z-20 mt-3 bg-[#F6F6F8]/95 backdrop-blur">
+      <nav aria-label="Categories" class="sticky top-0 z-20 mt-2 bg-[#F6F6F8]/95 backdrop-blur">
         <div id="category-chips" class="hscroll flex gap-1 overflow-x-auto px-3 md:px-0 pt-2"></div>
       </nav>
 
@@ -164,7 +164,7 @@
       </div>
 
       <!-- One category, a search, "See all" or liked prompts -->
-      <section id="list-view" aria-labelledby="grid-heading" class="hidden mt-4 px-3 md:px-0 scroll-mt-[150px]">
+      <section id="list-view" aria-labelledby="grid-heading" class="hidden mt-4 px-3 md:px-0 scroll-mt-[110px]">
         <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3 px-1 md:px-0">
           <h2 class="min-w-0 font-display text-[18px] md:text-[22px] font-extrabold text-[#15151B]"><span id="grid-heading">Prompts</span> <span id="grid-count" class="text-[13px] font-sans font-medium text-[#9C9CA6]"></span></h2>
           <div id="sort-switch" role="group" aria-label="Sort" class="flex p-1 bg-white rounded-full shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)]">

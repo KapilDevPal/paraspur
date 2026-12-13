@@ -1,5 +1,5 @@
 import './style.css';
-import { Header, Footer, AdBanner, MobileBottomNav } from './components/layout.js';
+import { Header, Footer, AdBanner, mobileBottomNav } from './components/layout.js';
 import { startAppPrompt } from './app-prompt.js';
 
 // Global AdSense Injector
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (footerContainer) footerContainer.innerHTML = processLinks(Footer);
 
   // Inject Mobile Bottom Navigation Bar directly into document.body
-  document.body.insertAdjacentHTML('beforeend', processLinks(MobileBottomNav));
+  document.body.insertAdjacentHTML('beforeend', processLinks(mobileBottomNav(basePath ? pathname.slice(basePath.length) || '/' : pathname)));
   startAppPrompt();
 
   // Global Link Fixer for all other links in the document
@@ -119,26 +119,41 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => { if (!e.target.closest('header [data-nav]')) closeDropdowns(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDropdowns(); });
 
-  // Active state highlighter for Mobile Bottom Navigation
-  const bottomNavItems = document.querySelectorAll('[data-bottom-nav]');
-  bottomNavItems.forEach(item => {
-    const key = item.getAttribute('data-bottom-nav');
-    let isActive = false;
-    if (key === 'home' && (pathname.endsWith('/') || pathname.endsWith('/index.html') || pathname === repoName || pathname === repoName + '/')) {
-      isActive = true;
-    } else if (key === 'bhakti' && pathname.includes('/devotional/')) {
-      isActive = true;
-    } else if (key === 'directory' && (pathname.includes('/directory/') || pathname.includes('/villages/'))) {
-      isActive = true;
-    } else if (key === 'gonda' && pathname.includes('/gonda/')) {
-      isActive = true;
-    }
-
-    if (isActive) {
-      item.classList.remove('text-slate-500');
-      item.classList.add('text-primary-600', 'font-black');
-    }
-  });
+  // Active state highlighter for Mobile Bottom Navigation. Section bars (AI prompts,
+  // mehndi, wedding) mark the item whose link matches the address; pages that change
+  // the address without reloading (aiprompt/prompts.js) fire "bottomnav:update".
+  const markBottomNav = () => {
+    const path = basePath ? location.pathname.slice(basePath.length) || '/' : location.pathname;
+    const here = path + location.search;
+    const items = [...document.querySelectorAll('[data-bottom-nav]')];
+    const sectionItems = items.filter((i) => i.dataset.activeColor);
+    // Best match: same path and query, else same path and no query on the link.
+    const exact = sectionItems.find((i) => new URL(i.href, location.origin).pathname + new URL(i.href, location.origin).search === here);
+    const loose = exact || sectionItems.find((i) => {
+      const u = new URL(i.href, location.origin);
+      return u.origin === location.origin && u.pathname === path && !u.search && !/[?&](sort|q|category|liked)=/.test(location.search);
+    });
+    items.forEach((item) => {
+      const key = item.getAttribute('data-bottom-nav');
+      if (key === 'market' || key === 'mandi' || key === 'menu') return; // always in their own colour
+      let isActive = false;
+      if (item.dataset.activeColor) {
+        isActive = item === loose;
+      } else if (key === 'home') {
+        isActive = path === '/' || path === '/index.html';
+      } else if (key === 'directory') {
+        isActive = path.includes('/directory/') || path.includes('/villages/');
+      }
+      const color = item.dataset.activeColor || 'text-primary-600';
+      item.classList.toggle('text-slate-500', !isActive);
+      item.classList.toggle(color, isActive);
+      item.classList.toggle('font-black', isActive);
+      if (isActive) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+  };
+  markBottomNav();
+  document.addEventListener('bottomnav:update', markBottomNav);
 
   // Smooth scroll
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {

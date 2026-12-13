@@ -27,7 +27,7 @@ export function startGallery(cfg) {
   const status = $('item-status');
   const more = $('load-more');
   const dialog = $('item-dialog');
-  const state = { category: '', query: '', page: 0, hasMore: false, loading: false, categories: [], items: new Map(), request: 0 };
+  const state = { category: new URL(location.href).searchParams.get('category') || '', query: '', page: 0, hasMore: false, loading: false, categories: [], items: new Map(), request: 0 };
 
   function showStatus(html) {
     status.innerHTML = html;
@@ -42,7 +42,14 @@ export function startGallery(cfg) {
     } catch {
       state.categories = [];
     }
+    // ?category=bridal also finds e.g. "bridal-mehndi"; a link to a category that doesn't exist shows everything.
+    if (state.category && state.categories.length && !state.categories.some((c) => c.slug === state.category)) {
+      const wanted = state.category.toLowerCase();
+      state.category = state.categories.find((c) => c.slug.includes(wanted) || c.name.toLowerCase().includes(wanted))?.slug || '';
+      load(true);
+    }
     renderChips();
+    renderHeading();
   }
 
   function renderChips() {

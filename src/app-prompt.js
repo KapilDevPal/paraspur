@@ -80,6 +80,8 @@ export function startAppPrompt() {
   // Android phones only (our apps are Android-only); skip in-app web views and our own admin page.
   if (!/Android/i.test(ua) || /; wv\)/.test(ua) || !/Mobile/i.test(ua)) return;
   if (location.pathname.includes('/admin')) return;
+  // AI prompt pages have their own install popup (app-install-popup.js).
+  if (location.pathname.startsWith('/aiprompt/')) return;
   if (hiddenUntil() > Date.now()) return;
 
   let started = false;

@@ -155,7 +155,7 @@ export function designPage(d, all) {
           <h2 class="text-base font-bold text-slate-900">Using this design</h2>
           <p>Show the full photo to your mehndi artist, or send them this page on WhatsApp. For a darker colour, apply on clean, dry skin, leave the paste on for 6–8 hours and keep water away for 12 hours.</p>
           <p lang="hi">यह फोटो अपनी मेहंदी वाली को दिखाएँ या WhatsApp पर भेजें। गहरे रंग के लिए मेहंदी 6–8 घंटे लगी रहने दें और 12 घंटे तक पानी से बचाएँ।</p>
-          <p>Looking for an artist nearby? See <a href="/directory/best-beauty-parlour-in-paraspur.html" class="text-[#651F2B] font-semibold underline">beauty parlours in Paraspur</a> and <a href="/directory/bridal-makeup-in-paraspur.html" class="text-[#651F2B] font-semibold underline">bridal makeup</a>.</p>
+          <p>Want this design for your wedding? <a href="/directory/mehndi-artist-in-paraspur.html#book" class="text-[#651F2B] font-semibold underline">Book a mehndi artist in Paraspur &amp; Gonda</a> <span lang="hi">(मेहंदी आर्टिस्ट बुक करें)</span>, or see the <a href="/directory/dulhan-bridal-package-paraspur.html" class="text-[#651F2B] font-semibold underline">dulhan package</a> and <a href="/directory/bridal-makeup-in-paraspur.html" class="text-[#651F2B] font-semibold underline">bridal makeup</a>.</p>
         </div>
       </div>
     </article>

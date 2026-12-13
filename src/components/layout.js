@@ -21,7 +21,8 @@ const DIRECTORY = [
   ['/directory/businesses.html', '🏪', 'Shops & Services', 'दुकानें'],
   ['/directory/restaurants-paraspur.html', '🍛', 'Restaurants & Food', 'खाना'],
   ['/directory/best-beauty-parlour-in-paraspur.html', '💄', 'Beauty Parlours', 'ब्यूटी पार्लर'],
-  ['/directory/wedding-photographers-paraspur.html', '📸', 'Wedding Photographers', 'फोटो स्टूडियो'],
+  ['/directory/wedding-photographers-paraspur.html', '📸', 'Photographers', 'फोटोग्राफर'],
+  ['/directory/dulhan-bridal-package-paraspur.html', '👰', 'Wedding Booking', 'दुल्हन पैकेज बुकिंग'],
   ['/directory/libraries.html', '📚', 'Libraries & Study Centres', 'लाइब्रेरी'],
   ['/directory/temples.html', '🛕', 'Temples & Heritage', 'मंदिर'],
   ['/directory/jobs.html', '💼', 'Local Jobs', 'नौकरी'],
@@ -39,7 +40,9 @@ const AGRICULTURE = [
 const MEHNDI = [
   ['/mehndi/design/', '🖐️', 'Mehndi Design Gallery', 'मेहंदी डिज़ाइन'],
   ['/mehndi/', '▶️', 'Designs & Tutorials', 'मेहंदी सीखें'],
-  ['/directory/bridal-makeup-in-paraspur.html', '👰', 'Bridal Makeup in Paraspur', 'दुल्हन मेकअप'],
+  ['/directory/mehndi-artist-in-paraspur.html', '📅', 'Book a Mehndi Artist', 'मेहंदी आर्टिस्ट बुकिंग'],
+  ['/directory/bridal-makeup-in-paraspur.html', '💄', 'Bridal Makeup in Paraspur', 'दुल्हन मेकअप'],
+  ['/directory/dulhan-bridal-package-paraspur.html', '👰', 'Dulhan Package', 'दुल्हन पैकेज'],
   ['/directory/wedding-shopping-in-paraspur.html', '🛒', 'Wedding Shopping', 'शादी की खरीदारी'],
 ];
 const AI_PROMPTS = [
@@ -182,7 +185,7 @@ export const Header = `
 </header>
 `;
 
-export const MobileBottomNav = `
+const DEFAULT_BOTTOM_NAV = `
 <nav id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-[9999] bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl md:hidden px-2 py-1 flex items-center justify-around pointer-events-auto touch-manipulation">
   <a href="/" data-bottom-nav="home" class="flex flex-col items-center justify-center w-full py-1 text-slate-500 hover:text-primary-600 transition group">
     <svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -210,6 +213,70 @@ export const MobileBottomNav = `
   </button>
 </nav>
 `;
+
+
+/*
+ * Section bottom bars: on the AI prompt, mehndi and wedding pages the bar shows
+ * that section's own places, plus one Home button. Items: [key, href, icon, label, extra attributes].
+ * main.js highlights the item whose `key` matches the current address.
+ */
+const SECTION_NAVS = [
+  {
+    match: (path) => path.startsWith('/aiprompt/'),
+    color: 'text-[#3A0CA3]',
+    items: [
+      ['prompts', '/aiprompt/', '✨', 'Prompts', 'data-category=""'],
+      ['trending', '/aiprompt/?sort=trending', '🔥', 'Trending', 'data-see-all="trending"'],
+      ['latest', '/aiprompt/?sort=latest', '🆕', 'Latest', 'data-see-all="latest"'],
+      ['app', 'https://play.google.com/store/apps/details?id=com.trendingaiprompt.app', '📱', 'Get App', 'target="_blank" rel="noopener"'],
+    ],
+  },
+  {
+    match: (path) => path.startsWith('/mehndi/') || path.startsWith('/directory/mehndi-artist'),
+    color: 'text-[#651F2B]',
+    items: [
+      ['designs', '/mehndi/design/', '🖐️', 'Designs'],
+      ['artist', '/directory/mehndi-artist-in-paraspur.html', '📅', 'Book Artist'],
+      ['dulhan', '/directory/dulhan-bridal-package-paraspur.html', '👰', 'Dulhan'],
+      ['learn', '/mehndi/', '▶️', 'Tutorials'],
+    ],
+  },
+  {
+    match: (path) => /^\/directory\/(bridal-makeup|dulhan-bridal|wedding-photographers|best-beauty-parlour|pbc-makeup|wedding-shopping)/.test(path),
+    color: 'text-pink-700',
+    items: [
+      ['makeup', '/directory/bridal-makeup-in-paraspur.html', '💄', 'Makeup'],
+      ['mehndi', '/directory/mehndi-artist-in-paraspur.html', '🖐️', 'Mehndi'],
+      ['photo', '/directory/wedding-photographers-paraspur.html', '📸', 'Photo'],
+      ['dulhan', '/directory/dulhan-bridal-package-paraspur.html', '👰', 'Book'],
+    ],
+  },
+];
+
+const HOME_ITEM = `
+  <a href="/" data-bottom-nav="home" class="flex flex-col items-center justify-center w-full py-1 text-slate-500 hover:text-primary-600 transition">
+    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+    <span class="text-[10px] font-bold tracking-tight">Home</span>
+  </a>`;
+
+/** The bottom bar for a page path (without the site's base path). */
+export function mobileBottomNav(path) {
+  const section = SECTION_NAVS.find((s) => s.match(path));
+  if (!section) return DEFAULT_BOTTOM_NAV;
+  const items = section.items
+    .map(([key, href, icon, label, attrs = '']) => `
+  <a href="${href}" ${attrs} data-bottom-nav="${key}" data-active-color="${section.color}" class="flex flex-col items-center justify-center w-full py-1 text-slate-500 transition">
+    <span class="text-[19px] leading-5 mb-0.5" aria-hidden="true">${icon}</span>
+    <span class="text-[10px] font-bold tracking-tight whitespace-nowrap">${label}</span>
+  </a>`)
+    .join('');
+  return `
+<nav id="mobile-bottom-nav" aria-label="Section" class="fixed bottom-0 left-0 right-0 z-[9999] bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-2xl md:hidden px-1 py-1 flex items-center justify-around pointer-events-auto touch-manipulation">${HOME_ITEM}${items}
+</nav>
+`;
+}
+
+export const MobileBottomNav = DEFAULT_BOTTOM_NAV;
 
 // Empty placeholder banner removed to prevent Google AdSense "Placeholder ads / ad intent without content" policy flag
 export const AdBanner = ``;

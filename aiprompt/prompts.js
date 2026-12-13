@@ -355,6 +355,7 @@ function render() {
   $('list-view').classList.toggle('hidden', home);
   if (document.activeElement !== $('search-input')) $('search-input').value = state.query;
   renderCategoryRow();
+  document.dispatchEvent(new Event('bottomnav:update'));
   if (home) showStatus('');
   else loadList(true);
 }

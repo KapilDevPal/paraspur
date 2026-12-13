@@ -38,20 +38,23 @@ export function itemPath(base, item, fallback = 'item') {
 const tag = (text) =>
   `<span class="absolute left-2 top-2 max-w-[85%] truncate px-2 py-0.5 rounded-full bg-black/60 text-white text-[10.5px] font-semibold">${esc(text)}</span>`;
 
+/** Mehndi design card: same look as the prompt card (white, soft shadow, square picture on phones). */
 export function mehndiCard(d, eager = false) {
   const thumb = safeUrl(d.thumbnail_url);
+  const href = esc(itemPath(MEHNDI_BASE, d, 'mehndi-design'));
   const cat = d.category?.name || 'Mehndi';
+  const counts = countsText(d.stats);
   return `
-    <a href="${esc(itemPath(MEHNDI_BASE, d, 'mehndi-design'))}" data-open="${esc(d.id)}" class="group flex flex-col bg-white rounded-xl border border-[#E7E8EC] overflow-hidden hover:shadow-lg transition">
-      <span class="relative block aspect-[3/4] bg-[#EEF0F4] overflow-hidden">
-        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(d.title)} – ${esc(cat)} mehndi design" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-cover group-hover:scale-105 transition duration-300">` : ''}
-        ${d.featured ? tag('★ Featured') : ''}
-      </span>
-      <span class="block px-2 py-2">
-        <span class="block text-[13.5px] font-bold text-[#14151A] truncate">${esc(d.title)}</span>
-        <span class="block text-[11.5px] text-[#5F6370] truncate">${esc(cat)}</span>
-      </span>
-    </a>`;
+    <article data-open="${esc(d.id)}" class="group h-full flex flex-col bg-white rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] hover:shadow-[0_2px_4px_rgba(21,21,27,.06),0_12px_28px_-8px_rgba(101,31,43,.25)] transition cursor-pointer">
+      <a href="${href}" class="block aspect-square md:aspect-[4/5] bg-[#F7E9EB] overflow-hidden" tabindex="-1" aria-hidden="true">
+        ${thumb ? `<img src="${esc(thumb)}" alt="${esc(d.title)} – ${esc(cat)} mehndi design" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} class="w-full h-full object-cover md:object-contain">` : ''}
+      </a>
+      <div class="flex-1 flex flex-col px-2.5 pt-2 pb-2.5">
+        <h3 class="font-display text-[13.5px] md:text-[15px] font-extrabold leading-[1.25] text-[#15151B] truncate"><a href="${href}">${esc(d.title)}</a></h3>
+        <p class="mt-0.5 md:mt-auto md:pt-2 text-[11.5px] leading-[15px] font-semibold text-[#651F2B] truncate">${esc(cat)}</p>
+        ${counts ? `<p class="text-[11px] leading-[15px] text-[#9C9CA6] truncate">${esc(counts)}</p>` : ''}
+      </div>
+    </article>`;
 }
 
 /** 1520 → "1.5k", 2300000 → "2.3M". */
@@ -62,10 +65,11 @@ export function shortCount(n) {
   return `${(n / d).toFixed(n < 10 * d ? 1 : 0).replace(/\.0$/, '')}${u}`;
 }
 
-/** "12 copies · 4 likes" from a prompt's stats; '' when both are 0 or missing. */
+/** "12 copies · 4 likes" (prompts) or "12 saves · 4 likes" (mehndi designs); '' when both are 0 or missing. */
 export function countsText(stats) {
   const part = (n, one, many) => (n > 0 ? `${shortCount(n)} ${n === 1 ? one : many}` : '');
-  return [part(stats?.copies, 'copy', 'copies'), part(stats?.likes, 'like', 'likes')].filter(Boolean).join(' · ');
+  const use = stats && 'saves' in stats ? part(stats.saves, 'save', 'saves') : part(stats?.copies, 'copy', 'copies');
+  return [use, part(stats?.likes, 'like', 'likes')].filter(Boolean).join(' · ');
 }
 
 /** Description, unless it is empty or an admin paste of raw JSON. */

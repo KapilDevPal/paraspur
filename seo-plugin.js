@@ -14,6 +14,9 @@ const CONTENT_API = (process.env.VITE_CONTENT_API || 'https://mandirpedia.com/ap
 const GALLERIES = {
   'mehndi/design/index.html': {
     path: '/mehndi/designs', key: 'designs', card: mehndiCard, url: `${SITE}/mehndi/design/`,
+    // Same three rows as /aiprompt/ (src/content-app.js).
+    rows: ['trending', 'popular', 'latest'],
+    rowCard: (d, i) => `<div class="shrink-0 w-[40%] sm:w-[190px] snap-start">${mehndiCard(d, i < 2)}</div>`,
     pageUrl: (d) => SITE + itemPath(MEHNDI_BASE, d, 'mehndi-design'),
     item: (d) => ({ '@type': 'ImageObject', name: d.title, description: d.description || undefined, contentUrl: d.image_url, thumbnailUrl: d.thumbnail_url }),
   },
@@ -356,7 +359,7 @@ async function writeItemPages(dist, absolute) {
   rmSync(resolve(dist, 'templates'), { recursive: true, force: true })
 
   const sections = [
-    { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage, feed: designFeed },
+    { name: 'Mehndi designs', path: '/mehndi/designs', key: 'designs', page: designPage, feed: designFeed, query: 'sort=trending' },
     { name: 'AI photo prompts', path: '/prompt_ai/prompts', key: 'prompts', page: promptPage, feed: promptFeed, query: 'sort=trending' },
   ]
   const written = []

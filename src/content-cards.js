@@ -121,3 +121,38 @@ export function railItem(c, active) {
       ${active ? '<span class="absolute right-0 top-[18px] bottom-[18px] w-1 rounded-l bg-[var(--accent)]" aria-hidden="true"></span>' : ''}
     </button>`;
 }
+
+/**
+ * Two picture cards that send readers of other pages to /aiprompt/ and
+ * /mehndi/design/: one trending prompt and one mehndi design, each opening in
+ * its gallery's popup (?id=). seo-plugin.js fills <div data-content-promo></div>
+ * with this at build time; without API data it shows the plain section cards.
+ */
+export function promoCards(prompt, design) {
+  const pImg = safeUrl(prompt?.thumbnail_url) || '/images/cards/aiprompt.svg';
+  const dImg = safeUrl(design?.thumbnail_url) || '/images/cards/mehndi.svg';
+  const pHref = prompt?.id ? `${PROMPT_BASE}?id=${encodeURIComponent(prompt.id)}` : PROMPT_BASE;
+  const dHref = design?.id ? `${MEHNDI_BASE}?id=${encodeURIComponent(design.id)}` : MEHNDI_BASE;
+  const card = (href, img, alt, chip, chipCls, title, line, hi, cta, ctaCls, fit) => `
+      <a href="${esc(href)}" class="group flex flex-col bg-white rounded-2xl overflow-hidden ring-1 ring-slate-900/5 shadow-[0_8px_30px_-14px_rgba(15,23,42,.35)] hover:-translate-y-0.5 transition">
+        <span class="relative block aspect-[4/5] bg-slate-100 overflow-hidden">
+          <img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" width="400" height="500" class="w-full h-full ${fit} group-hover:scale-105 transition duration-300">
+          <span class="absolute left-2 top-2 px-2 py-0.5 rounded-full text-[10.5px] font-bold ${chipCls}">${chip}</span>
+        </span>
+        <span class="flex-1 flex flex-col p-3">
+          <span class="block font-display font-extrabold text-[14px] md:text-base leading-tight text-slate-900 line-clamp-2">${esc(title)}</span>
+          <span class="block text-[12px] text-slate-500 mt-1 line-clamp-2">${line}</span>
+          <span class="block text-[11.5px] font-semibold text-slate-500 mt-0.5" lang="hi">${hi}</span>
+          <span class="mt-auto pt-2.5 text-[13px] font-bold ${ctaCls}">${cta} →</span>
+        </span>
+      </a>`;
+  return `
+    <section class="not-prose mt-12" aria-labelledby="promo-title">
+      <h2 id="promo-title" class="font-display font-black text-xl md:text-2xl text-slate-900">Free on Paraspur.com</h2>
+      <p class="text-sm text-slate-500 mb-4" lang="hi">मुफ़्त एआई फोटो प्रॉम्प्ट और मेहंदी डिज़ाइन</p>
+      <div class="grid grid-cols-2 gap-3 md:gap-5">${card(pHref, pImg, `${prompt?.title || 'AI photo prompt'} – AI photo example`, '✨ AI Photo Prompt', 'bg-[#3A0CA3] text-white',
+        prompt?.title || 'AI Photo Prompts', 'Copy a prompt, add your photo in ChatGPT or Gemini.', 'एक टैप में प्रॉम्प्ट कॉपी करें', 'Try this prompt', 'text-[#3A0CA3]', 'object-cover object-top')}${card(dHref, dImg, `${design?.title || 'Mehndi design'} – mehndi design`, '🖐️ Mehndi Design', 'bg-[#651F2B] text-white',
+        design?.title || 'Mehndi Designs', 'Bridal, Arabic and simple designs, free to save.', 'दुल्हन और आसान मेहंदी डिज़ाइन', 'See this design', 'text-[#651F2B]', 'object-cover')}
+      </div>
+    </section>`;
+}

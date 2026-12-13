@@ -3,7 +3,7 @@ import { resolve, join, relative } from 'path'
 import { execSync } from 'child_process'
 import { Header, Footer } from './src/components/layout.js'
 import { INCLUDES } from './src/components/apps.js'
-import { mehndiCard, promptCard, promptDescription, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
+import { mehndiCard, promptCard, promptDescription, promoCards, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
 import { fetchAll, designPage, promptPage } from './item-pages.js'
 
 const SITE = 'https://paraspur.com'
@@ -74,6 +74,15 @@ async function prerenderRows(html, cfg) {
   html = html.replace('</head>', `  <script type="application/ld+json">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>\n</head>`)
   return { html, image: first?.image_url }
 }
+/** One trending prompt and one mehndi design for <div data-content-promo></div>, fetched once per build. */
+let promoItems = null
+function loadPromoItems() {
+  promoItems ||= Promise.all([
+    fetchFirstPage('/prompt_ai/prompts', 'prompts', 'sort=trending&per_page=1'),
+    fetchFirstPage('/mehndi/designs', 'designs', 'sort=trending&per_page=1'),
+  ]).then(([p, d]) => [p[0] || null, d[0] || null])
+  return promoItems
+}
 const DEFAULT_IMAGE = `${SITE}/paraspur-market-banner.jpg`
 const BARE = /^(templates\/|404\.html$)/
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'public', 'src', 'seo_tools', '.git', '.kilo', '.github'])
@@ -141,6 +150,11 @@ export function seoPlugin() {
         html = html
           .replace('<div id="header-container"></div>', `<div id="header-container">${Header}</div>`)
           .replace('<div id="footer-container"></div>', `<div id="footer-container">${Footer}</div>`)
+        // Picture cards for the AI prompt and mehndi galleries (src/content-cards.js promoCards)
+        if (html.includes('<div data-content-promo></div>')) {
+          const [prompt, design] = ctx.server ? [null, null] : await loadPromoItems()
+          html = html.replaceAll('<div data-content-promo></div>', promoCards(prompt, design))
+        }
         // Shared sections, e.g. <div data-include="apps-showcase"></div> (see src/components/apps.js)
         html = html.replace(/<div data-include="([a-z0-9-]+)"><\/div>/g, (tag, name) => {
           if (!INCLUDES[name]) throw new Error(`${file}: unknown data-include "${name}"`)

@@ -33,13 +33,31 @@ const day = (iso) => String(iso || '').slice(0, 10) || undefined
  * All items from a paged API list (50 a page; stops at 2,000 to keep builds quick).
  * `query` adds e.g. "sort=trending", so related prompts and the feeds list the most used first.
  */
+/**
+ * GET JSON from the content API, retrying network errors and 5xx/429 with backoff.
+ * A single blip used to drop every item page from the deploy.
+ */
+export async function apiFetch(url, tries = 4) {
+  let last
+  for (let i = 0; i < tries; i++) {
+    if (i) await new Promise((r) => setTimeout(r, 2000 * 2 ** i))
+    try {
+      const res = await fetch(url, { headers: { Accept: 'application/json', 'User-Agent': 'paraspur-build/1.0 (+https://paraspur.com)' }, signal: AbortSignal.timeout(30000) })
+      if (res.ok) return await res.json()
+      last = new Error(`HTTP ${res.status}`)
+      if (res.status < 500 && res.status !== 429) break
+    } catch (error) {
+      last = error
+    }
+  }
+  throw new Error(`${url}: ${last?.cause?.code || last?.message}`)
+}
+
 export async function fetchAll(api, path, key, query = '') {
   const items = []
   const seen = new Set()
   for (let page = 1; page <= 40; page++) {
-    const res = await fetch(`${api}${path}?${query ? `${query}&` : ''}per_page=50&page=${page}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
-    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`)
-    const data = await res.json()
+    const data = await apiFetch(`${api}${path}?${query ? `${query}&` : ''}per_page=50&page=${page}`)
     // A score can change while paging: never list an item twice.
     for (const item of data[key] || []) {
       if (seen.has(item.id)) continue

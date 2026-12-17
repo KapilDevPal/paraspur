@@ -4,7 +4,7 @@ import { execSync } from 'child_process'
 import { Header, Footer } from './src/components/layout.js'
 import { INCLUDES } from './src/components/apps.js'
 import { mehndiCard, promptCard, promptDescription, promoCards, itemPath, MEHNDI_BASE, PROMPT_BASE } from './src/content-cards.js'
-import { fetchAll, designPage, promptPage } from './item-pages.js'
+import { apiFetch, fetchAll, designPage, promptPage } from './item-pages.js'
 
 const SITE = 'https://paraspur.com'
 const CONTENT_API = (process.env.VITE_CONTENT_API || 'https://mandirpedia.com/api/v1').replace(/\/$/, '')
@@ -32,9 +32,7 @@ const GALLERIES = {
 
 async function fetchFirstPage(path, key, query = 'per_page=24') {
   try {
-    const res = await fetch(`${CONTENT_API}${path}?${query}`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    return (await res.json())[key] || []
+    return (await apiFetch(`${CONTENT_API}${path}?${query}`))[key] || []
   } catch (error) {
     // Never fail the build: the page still loads everything in the browser.
     console.warn(`[seo] could not pre-render ${path}: ${error.message}`)
@@ -369,6 +367,10 @@ async function writeItemPages(dist, absolute) {
     try {
       items = await fetchAll(CONTENT_API, sec.path, sec.key, sec.query)
     } catch (error) {
+      // Deploying without these pages turns hundreds of indexed URLs into 404s.
+      // In CI fail the build instead, so GitHub Pages keeps the last good deploy.
+      if (process.env.CI && !process.env.ALLOW_MISSING_ITEMS)
+        throw new Error(`[seo] content API unreachable for ${sec.path} (${error.message}); refusing to deploy without item pages. Set ALLOW_MISSING_ITEMS=1 to override.`)
       console.warn(`[seo] no item pages for ${sec.path}: ${error.message}`)
       continue
     }

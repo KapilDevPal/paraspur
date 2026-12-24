@@ -32,7 +32,7 @@
     "speakable": { "@type": "SpeakableSpecification", "cssSelector": ["#page-title", "#quick-answer"] },
     "isPartOf": { "@type": "WebSite", "name": "Paraspur.com", "url": "https://paraspur.com/" },
     "publisher": { "@type": "Organization", "name": "Paraspur.com", "url": "https://paraspur.com/", "logo": { "@type": "ImageObject", "url": "https://paraspur.com/icon-512.png" } },
-    "relatedLink": ["https://paraspur.com/mehndi/", "https://paraspur.com/directory/best-beauty-parlour-in-paraspur.html", "https://paraspur.com/aiprompt/"]
+    "relatedLink": ["https://paraspur.com/mehndi/", "https://paraspur.com/directory/best-beauty-parlour-in-paraspur.html", "https://paraspur.com/aiprompt/", "https://play.google.com/store/apps/details?id=com.mehendi.artofhenna"]
   }
   </script>
   <script type="application/ld+json">
@@ -138,6 +138,14 @@
             </div>
             <div data-row-items="trending" class="hscroll flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 px-4 md:px-0 md:scroll-px-0 pb-3"></div>
           </section>
+
+          <!-- Install our mehndi app (src/components/apps.js: mehndi-designs) -->
+          <a href="https://play.google.com/store/apps/details?id=com.mehendi.artofhenna" target="_blank" rel="noopener" class="mt-6 mx-4 md:mx-0 flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-[#2E0E14] to-[#651F2B] text-white shadow-lg">
+            <img src="/images/apps/mehndi-designs.webp" alt="" width="48" height="48" class="w-12 h-12 shrink-0 rounded-xl ring-1 ring-white/20" loading="lazy">
+            <span class="flex-1 min-w-0"><span class="block font-bold text-[15px] leading-tight">Get the Mehndi Designs app</span><span class="block text-[13px] text-pink-100" lang="hi">मुफ़्त ऐप – बिना विज्ञापन, डिज़ाइन सेव करें</span></span>
+            <span class="shrink-0 px-3.5 h-10 inline-flex items-center rounded-full bg-white text-[#651F2B] text-sm font-bold">Install</span>
+          </a>
+
           <section data-row="popular" aria-labelledby="row-popular-title" class="mt-6 first:mt-0">
             <div class="flex items-center justify-between gap-3 px-4 md:px-0 mb-2.5">
               <h2 id="row-popular-title" class="font-display text-[18px] md:text-[20px] font-extrabold text-[#15151B]">Popular <span aria-hidden="true">⭐</span></h2>
@@ -231,6 +239,11 @@
         </div>
       </section>
 
+      <!-- Our Android app (src/components/apps.js) -->
+      <div class="mt-12">
+        <div data-include="app-mehndi-designs"></div>
+      </div>
+
       <section class="grid md:grid-cols-2 gap-5 mt-12" aria-label="More to explore">
         <a href="/mehndi/" class="group flex items-center gap-4 bg-white rounded-2xl shadow-[0_1px_2px_rgba(21,21,27,.05),0_6px_18px_-6px_rgba(21,21,27,.12)] p-5 hover:ring-2 hover:ring-[#651F2B]/30 transition">
           <span class="w-12 h-12 shrink-0 rounded-xl bg-[#651F2B]/10 flex items-center justify-center text-2xl">▶️</span>
@@ -262,6 +275,7 @@
         <div class="flex flex-wrap gap-2 mt-4">
           <button id="dialog-save" type="button" class="h-10 px-4 inline-flex items-center gap-1.5 rounded-full bg-[#F7E9EB] text-[13.5px] font-bold text-[#651F2B] active:brightness-95">⬇ Save picture</button>
           <a href="/directory/mehndi-artist-in-paraspur.html#book" class="h-10 px-4 inline-flex items-center rounded-full border border-[#EBD3D8] bg-white text-[13.5px] font-bold text-[#651F2B] hover:bg-[#F7E9EB]">👰 Book a mehndi artist</a>
+          <a href="https://play.google.com/store/apps/details?id=com.mehendi.artofhenna" target="_blank" rel="noopener" class="h-10 px-4 inline-flex items-center rounded-full border border-[#EBD3D8] bg-white text-[13.5px] font-bold text-[#651F2B] hover:bg-[#F7E9EB]">📱 Get the app</a>
         </div>
         <p class="text-[12.5px] leading-[18px] text-[#9C9CA6] mt-3">Tip: send this design to your mehndi artist on WhatsApp so they can copy it, or save the picture to your phone.</p>
         <section id="dialog-more" class="hidden mt-6" aria-labelledby="dialog-more-title">

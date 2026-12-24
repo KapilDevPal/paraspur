@@ -4,6 +4,7 @@
  *   <div data-include="apps-showcase"></div>   full section (home page)
  *   <div data-include="apps-strip"></div>      compact box (articles)
  *   <div data-include="app-trending-ai-prompts"></div>   one app (e.g. /aiprompt/)
+ *   <div data-include="app-mehndi-designs"></div>        one app (e.g. /mehndi/design/)
  *
  * Icons are copies of the Play Store icons in public/images/apps/.
  * The badge is Google's official "Get it on Google Play" artwork; don't alter it.
@@ -46,6 +47,18 @@ export const APPS = [
     desc: 'Copy the exact prompt behind viral AI photo edits – couple, wedding and festival photos. No sign-up needed.',
     descHi: 'वायरल एआई फोटो का असली प्रॉम्प्ट कॉपी करें – कपल, शादी और त्योहार की फोटो। बिना साइन-अप।',
     web: { href: '/aiprompt/', label: 'Browse prompts on the web' },
+  },
+  {
+    key: 'mehndi-designs',
+    id: 'com.mehendi.artofhenna',
+    name: 'Mehndi Designs: Henna Art',
+    hi: 'मेहंदी डिज़ाइन',
+    category: 'Mehndi & Henna',
+    schemaCategory: 'LifestyleApplication',
+    accent: 'rose',
+    desc: 'Bridal, festive and simple mehndi designs for hands and feet, for weddings, Eid and Diwali. Save favourites and show them to your mehndi artist. No ads, no sign-up.',
+    descHi: 'शादी, ईद और दिवाली के लिए हाथ और पैर की दुल्हन, त्योहार और आसान मेहंदी डिज़ाइन। पसंद की डिज़ाइन सेव करें और मेहंदी आर्टिस्ट को दिखाएँ। बिना विज्ञापन, बिना साइन-अप।',
+    web: { href: '/mehndi/design/', label: 'Browse designs on the web' },
   },
   {
     key: 'indian-space-hub',
@@ -146,8 +159,8 @@ export function AppsShowcase() {
             <div class="max-w-2xl">
               <span class="inline-block px-3 md:px-4 py-1 bg-primary-600 text-white text-[10px] font-black uppercase tracking-widest rounded-full mb-3 md:mb-4">Official Mobile Apps · हमारे ऐप</span>
               <h2 id="apps-heading" class="text-[28px] sm:text-4xl md:text-5xl font-display font-black leading-tight">Get Our Apps on <span class="text-primary-400">Google Play</span></h2>
-              <p class="text-sm md:text-base text-slate-300 mt-2 md:mt-4">Free Android apps for daily puja, devotion, AI photo editing and ISRO space updates.</p>
-              <p class="text-sm md:text-base text-slate-400 mt-1" lang="hi">पूजा, भक्ति, एआई फोटो और इसरो की जानकारी के लिए हमारे मुफ़्त ऐप।</p>
+              <p class="text-sm md:text-base text-slate-300 mt-2 md:mt-4">Free Android apps for daily puja, devotion, AI photo editing, mehndi designs and ISRO space updates.</p>
+              <p class="text-sm md:text-base text-slate-400 mt-1" lang="hi">पूजा, भक्ति, एआई फोटो, मेहंदी डिज़ाइन और इसरो की जानकारी के लिए हमारे मुफ़्त ऐप।</p>
             </div>
             <p class="text-[11px] md:text-xs font-bold uppercase tracking-widest text-slate-400">${APPS.length} free apps · No subscription</p>
           </div>

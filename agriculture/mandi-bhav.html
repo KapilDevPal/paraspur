@@ -288,9 +288,10 @@
 
   <!-- Live Mandi Bhav API Execution Script -->
   <script type="module">
-    import { fetchMandiBhav, getFallbackMandiData } from '../src/mandi-api.js';
+    import { fetchMandiBhav } from '../src/mandi-api.js';
 
     let allRecords = [];
+    let emptyMessage = '';
 
     document.addEventListener('DOMContentLoaded', async () => {
       const regionSelect = document.getElementById('mandi-region-select');
@@ -353,18 +354,20 @@
 
       if (spinner) spinner.classList.remove('animate-spin');
 
-      if (res && res.records && res.records.length > 0) {
-        allRecords = res.records;
-        if (statusBar) {
-          statusBar.innerHTML = res.success 
-            ? `🟢 Live Feed Active • Source: data.gov.in (Updated: ${res.updatedDate ? new Date(res.updatedDate).toLocaleDateString() : 'Today'})`
-            : `⚠️ API Notice: Displaying latest verified market data.`;
-        }
+      allRecords = res.records;
+      if (!res.success) {
+        emptyMessage = 'Prices could not be loaded right now. Please try Refresh in a few minutes. <span lang="hi">भाव अभी लोड नहीं हो सके। थोड़ी देर बाद फिर कोशिश करें।</span>';
+      } else if (district) {
+        emptyMessage = `The government feed has no prices for ${district} district right now. Choose "All UP Mandis" above to see other markets. <span lang="hi">इस जिले का भाव अभी सरकारी सूची में नहीं है। दूसरी मंडियों के लिए ऊपर "उत्तर प्रदेश की मंडियां" चुनें।</span>`;
       } else {
-        allRecords = getFallbackMandiData();
-        if (statusBar) {
-          statusBar.innerHTML = `⚠️ Fallback Feed Active • Displaying latest verified rates.`;
-        }
+        emptyMessage = 'The government feed has no prices right now. <span lang="hi">सरकारी सूची में अभी कोई भाव नहीं है।</span>';
+      }
+      if (statusBar) {
+        statusBar.textContent = !res.success
+          ? '⚠️ Prices unavailable • data.gov.in could not be reached'
+          : allRecords.length
+            ? `🟢 Live • Source: data.gov.in${res.updatedDate ? ` (Updated: ${new Date(res.updatedDate).toLocaleDateString('en-IN')})` : ''}`
+            : 'ℹ️ No prices reported for this area right now • Source: data.gov.in';
       }
 
       updateSummaryCards(allRecords);
@@ -400,7 +403,7 @@
         document.getElementById('stat-wheat-mandi').textContent = `${wheat.market} (${wheat.district})`;
       } else {
         document.getElementById('stat-wheat-price').innerHTML = `—`;
-        document.getElementById('stat-wheat-mandi').textContent = `Local Mandi`;
+        document.getElementById('stat-wheat-mandi').textContent = 'No price reported';
       }
 
       if (mustard) {
@@ -408,7 +411,7 @@
         document.getElementById('stat-mustard-mandi').textContent = `${mustard.market} (${mustard.district})`;
       } else {
         document.getElementById('stat-mustard-price').innerHTML = `—`;
-        document.getElementById('stat-mustard-mandi').textContent = `Local Mandi`;
+        document.getElementById('stat-mustard-mandi').textContent = 'No price reported';
       }
 
       if (tomato) {
@@ -416,7 +419,7 @@
         document.getElementById('stat-tomato-mandi').textContent = `${tomato.market} (${tomato.district})`;
       } else {
         document.getElementById('stat-tomato-price').innerHTML = `—`;
-        document.getElementById('stat-tomato-mandi').textContent = `Local Mandi`;
+        document.getElementById('stat-tomato-mandi').textContent = 'No price reported';
       }
 
       if (onion) {
@@ -424,7 +427,7 @@
         document.getElementById('stat-onion-mandi').textContent = `${onion.market} (${onion.district})`;
       } else {
         document.getElementById('stat-onion-price').innerHTML = `—`;
-        document.getElementById('stat-onion-mandi').textContent = `Local Mandi`;
+        document.getElementById('stat-onion-mandi').textContent = 'No price reported';
       }
     }
 
@@ -440,7 +443,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="p-8 text-center text-slate-400 font-semibold">
-              No mandi records found matching your search. Try searching in Hindi (e.g. 'टमाटर', 'गेहूं') or English (e.g. 'Tomato', 'Wheat').
+              ${allRecords.length ? `No mandi records found matching your search. Try searching in Hindi (e.g. 'टमाटर', 'गेहूं') or English (e.g. 'Tomato', 'Wheat').` : emptyMessage}
             </td>
           </tr>
         `;

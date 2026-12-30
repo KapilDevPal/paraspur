@@ -1,7 +1,6 @@
 /**
  * Home page: today's mandi prices for Gonda district (data.gov.in / Agmarknet).
- * Shows only live data. If the feed fails we say so instead of showing the
- * built-in sample prices from mandi-api.js, which would look like real rates.
+ * Shows only live data. If the feed fails or has no rows, we say so.
  */
 import { fetchMandiBhav } from './mandi-api.js';
 import { esc } from './html.js';

@@ -491,9 +491,7 @@
       const tbody = document.getElementById('index-mandi-tbody');
       const res = await fetchNearbyMandis();
 
-      if (res && res.records && res.records.length > 0) {
-        indexRecords = res.records;
-      }
+      indexRecords = res.records;
 
       updateIndexStats(indexRecords);
       renderIndexTable(applyFilters());
@@ -551,7 +549,7 @@
         document.getElementById('index-stat-wheat-mandi').textContent = `${wheat.market} (${wheat.district})`;
       } else {
         document.getElementById('index-stat-wheat').innerHTML = `—`;
-        document.getElementById('index-stat-wheat-mandi').textContent = `Local Mandi`;
+        document.getElementById('index-stat-wheat-mandi').textContent = 'No price reported';
       }
 
       if (mustard) {
@@ -559,7 +557,7 @@
         document.getElementById('index-stat-mustard-mandi').textContent = `${mustard.market} (${mustard.district})`;
       } else {
         document.getElementById('index-stat-mustard').innerHTML = `—`;
-        document.getElementById('index-stat-mustard-mandi').textContent = `Local Mandi`;
+        document.getElementById('index-stat-mustard-mandi').textContent = 'No price reported';
       }
 
       if (tomato) {
@@ -567,7 +565,7 @@
         document.getElementById('index-stat-tomato-mandi').textContent = `${tomato.market} (${tomato.district})`;
       } else {
         document.getElementById('index-stat-tomato').innerHTML = `—`;
-        document.getElementById('index-stat-tomato-mandi').textContent = `Local Mandi`;
+        document.getElementById('index-stat-tomato-mandi').textContent = 'No price reported';
       }
 
       if (onion) {
@@ -575,7 +573,7 @@
         document.getElementById('index-stat-onion-mandi').textContent = `${onion.market} (${onion.district})`;
       } else {
         document.getElementById('index-stat-onion').innerHTML = `—`;
-        document.getElementById('index-stat-onion-mandi').textContent = `Local Mandi`;
+        document.getElementById('index-stat-onion-mandi').textContent = 'No price reported';
       }
     }
 
@@ -590,7 +588,7 @@
         tbody.innerHTML = `
           <tr>
             <td colspan="7" class="p-8 text-center text-slate-400 font-semibold">
-              No mandi records matching your current search. Try typing in Hindi (e.g., 'टमाटर', 'गेहूं') or English (e.g., 'Tomato', 'Wheat').
+              ${indexRecords.length ? `No mandi records matching your current search. Try typing in Hindi (e.g., 'टमाटर', 'गेहूं') or English (e.g., 'Tomato', 'Wheat').` : 'Prices could not be loaded right now. Please try again later. <span lang="hi">भाव अभी उपलब्ध नहीं हैं। थोड़ी देर बाद फिर देखें।</span>'}
             </td>
           </tr>
         `;

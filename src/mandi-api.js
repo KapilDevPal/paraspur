@@ -122,15 +122,15 @@ export function mapRecord(rec) {
   const displayCommodity = commodityHindi ? `${commodityEn} (${commodityHindi})` : commodityEn;
 
   return {
-    state: rec.state || 'Uttar Pradesh',
-    district: rec.district || 'Gonda',
+    state: rec.state || '',
+    district: rec.district || '',
     market: rec.market || 'N/A',
     commodity: commodityEn,
     commodityHindi: commodityHindi,
     displayCommodity: displayCommodity,
     variety: rec.variety || 'Standard',
     grade: rec.grade || 'FAQ',
-    arrivalDate: rec.arrival_date || 'Today',
+    arrivalDate: rec.arrival_date || 'Date not given',
     minPrice: Number(rec.min_price) || 0,
     maxPrice: Number(rec.max_price) || 0,
     modalPrice: Math.round(Number(rec.modal_price) || 0),
@@ -168,18 +168,18 @@ export async function fetchMandiBhav(options = {}) {
       return {
         success: true,
         total: data.total || data.records.length,
-        updatedDate: data.updated_date || new Date().toISOString(),
-        records: data.records.map(mapRecord)
+        updatedDate: data.updated_date || null,
+        records: data.records.map(mapRecord).filter((r) => r.modalPrice > 0)
       };
     } else {
       throw new Error(data.message || 'Failed to parse records');
     }
   } catch (error) {
-    console.warn('Mandi API Fetch Warning, using fallback data:', error);
+    console.warn('Mandi prices could not be loaded:', error);
     return {
       success: false,
       error: error.message,
-      records: getFallbackMandiData()
+      records: [] // Never stand-in prices: farmers would take them as real rates.
     };
   }
 }
@@ -225,10 +225,6 @@ export async function fetchNearbyMandis() {
       }
     }
 
-    if (combinedRecords.length === 0) {
-      combinedRecords = getFallbackMandiData();
-    }
-
     // Sort so Gonda and Colonelganj APMC appear first
     combinedRecords.sort((a, b) => {
       const aLocal = a.district === 'Gonda' || a.market.includes('Colonelganj') ? 0 : 1;
@@ -237,33 +233,15 @@ export async function fetchNearbyMandis() {
     });
 
     return {
-      success: true,
-      updatedDate: gondaRes.updatedDate || upRes.updatedDate || new Date().toISOString(),
+      success: gondaRes.success || upRes.success,
+      updatedDate: gondaRes.updatedDate || upRes.updatedDate || null,
       records: combinedRecords
     };
   } catch (err) {
     console.error('Error fetching nearby mandis:', err);
     return {
       success: false,
-      records: getFallbackMandiData()
+      records: []
     };
   }
-}
-
-/**
- * Verified Fallback Data when offline or rate-limited
- */
-export function getFallbackMandiData() {
-  const todayDate = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const rawFallback = [
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Colonelganj APMC', commodity: 'Wheat', variety: 'Dara Mill Quality', grade: 'FAQ', arrival_date: todayDate, min_price: 2450, max_price: 2450, modal_price: 2450 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Nawabganj APMC', commodity: 'Mustard', variety: 'Yellow/Black', grade: 'FAQ', arrival_date: todayDate, min_price: 6700, max_price: 6700, modal_price: 6700 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Nawabganj APMC', commodity: 'Tomato', variety: 'Hybrid', grade: 'FAQ', arrival_date: todayDate, min_price: 2000, max_price: 2000, modal_price: 2000 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Nawabganj APMC', commodity: 'Onion', variety: 'Nashik Red', grade: 'FAQ', arrival_date: todayDate, min_price: 1500, max_price: 1500, modal_price: 1500 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Gonda APMC', commodity: 'Potato', variety: 'Jyoti', grade: 'FAQ', arrival_date: todayDate, min_price: 1200, max_price: 1600, modal_price: 1400 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Nawabganj APMC', commodity: 'Green Chilli', variety: 'Local', grade: 'FAQ', arrival_date: todayDate, min_price: 6000, max_price: 6000, modal_price: 6000 },
-    { state: 'Uttar Pradesh', district: 'Gonda', market: 'Nawabganj APMC', commodity: 'Ginger(Green)', variety: 'Fresh', grade: 'FAQ', arrival_date: todayDate, min_price: 8000, max_price: 8000, modal_price: 8000 }
-  ];
-
-  return rawFallback.map(mapRecord);
 }
